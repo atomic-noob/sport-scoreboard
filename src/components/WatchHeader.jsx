@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import ThemeToggle from './ThemeToggle'
 
 /**
  * Top bar for the public spectator pages: Sylve mark, a back link, and an optional
@@ -16,6 +17,7 @@ export default function WatchHeader({ backTo, backLabel, live = false, status = 
             &larr; {backLabel}
           </Link>
         </div>
+        <div className="flex items-center gap-3 shrink-0">
         {live && (
           <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-live/40 bg-live-soft px-2.5 py-1 text-[11px] font-semibold tracking-wide text-live">
             <span className="w-1.5 h-1.5 rounded-full bg-live animate-pulse" />
@@ -23,6 +25,8 @@ export default function WatchHeader({ backTo, backLabel, live = false, status = 
           </span>
         )}
         {!live && status && <span className="shrink-0 text-xs font-medium text-white/60">{status}</span>}
+        <ThemeToggle />
+        </div>
       </div>
     </header>
   )

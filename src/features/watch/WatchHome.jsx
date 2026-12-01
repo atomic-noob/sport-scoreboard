@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getTournaments, getEvents } from '../../lib/adminData'
 import { Tv, Layers, Search, ChevronRight, BadgeCheck } from 'lucide-react'
+import SportBackdrop from '../../components/SportBackdrop'
 import WatchHeader from '../../components/WatchHeader'
 import { SPORT_LIST, getSportConfig } from '../../lib/sportConfig'
 import SportIcon from '../../components/SportIcon'
@@ -39,7 +40,8 @@ export default function WatchHome() {
   )
 
   return (
-    <div className="min-h-screen bg-void">
+    <div className="min-h-screen bg-void isolate">
+      <SportBackdrop />
       <WatchHeader backTo="/" backLabel="Back to Sylve" wide />
 
       <div className="max-w-2xl lg:max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-12">

@@ -59,3 +59,28 @@ body {
   background: rgb(255 255 255 / 0.035);
   box-shadow: 0 8px 30px rgb(0 0 0 / 0.35);
 }
+
+/* Light theme for the spectator pages. Tailwind's white/black utilities read these
+   variables, so flipping them turns every "text-white/55" style into dark ink. */
+:root[data-theme="light"] {
+  --color-white: #0b1f17;
+  --color-black: #f6faf7;
+  --color-page: #f4f7f5;
+  --color-panel: #ffffff;
+  --color-panel-alt: #eef4f0;
+  --color-line: #d5e2da;
+  --color-line-strong: #b8c7bf;
+  --color-ink: #0b1f17;
+  --color-ink-dim: #4a5d53;
+  --color-ink-faint: #6b7d73;
+  --color-accent: #10b981;
+  --color-accent-strong: #059669;
+  --color-accent-soft: #d1fae5;
+  --color-live-soft: #fde8e9;
+}
+:root[data-theme="light"] .bg-void { background: radial-gradient(125% 125% at 50% 10%, #ffffff 40%, #d6f0e2 100%) fixed; }
+:root[data-theme="light"] .watch-card {
+  border-color: rgb(11 31 23 / 0.1);
+  background: #ffffff;
+  box-shadow: 0 6px 24px rgb(11 31 23 / 0.07);
+}

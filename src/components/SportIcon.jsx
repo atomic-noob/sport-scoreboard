@@ -4,7 +4,7 @@ import { Trophy } from 'lucide-react'
  * Simple line icons for the sports, drawn to match the rest of the icon set
  * (Lucide: 24px grid, 1.75 stroke). Use <SportIcon sport="volleyball" />.
  */
-export default function SportIcon({ sport, className = 'w-4 h-4', strokeWidth = 1.75 }) {
+export default function SportIcon({ sport, className = 'w-4 h-4', strokeWidth = 1.75, style }) {
   const common = {
     viewBox: '0 0 24 24',
     fill: 'none',
@@ -13,6 +13,7 @@ export default function SportIcon({ sport, className = 'w-4 h-4', strokeWidth = 
     strokeLinecap: 'round',
     strokeLinejoin: 'round',
     className,
+    style,
     'aria-hidden': true,
   }
 
