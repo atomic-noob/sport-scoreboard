@@ -51,3 +51,11 @@ body {
 
 
 .bg-void { background: radial-gradient(125% 125% at 50% 10%, #000000 40%, #072607 100%) fixed; }
+
+/* Public spectator pages: glass cards that match the landing page. */
+.watch-card {
+  border-radius: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.035);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.35);
+}

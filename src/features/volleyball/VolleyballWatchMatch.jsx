@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import WatchHeader from '../../components/WatchHeader'
 import { useParams, Link } from 'react-router-dom'
 import { getTournament, getTeamsForTournament, getRosterForTeam } from '../../lib/adminData'
 import { getMatch } from '../../lib/matchesData'
@@ -159,19 +160,7 @@ export default function VolleyballWatchMatch() {
 
   return (
     <div className="min-h-screen bg-void">
-      <header className="border-b border-line bg-panel">
-        <div className="max-w-2xl lg:max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-          <Link to={`/watch/${tournamentId}`} className="text-sm text-ink-faint hover:text-ink-dim truncate">
-            ← {tournament.name}
-          </Link>
-          {isLive && (
-            <span className="text-xs font-medium text-live flex items-center gap-1 shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-live animate-pulse" />
-              LIVE
-            </span>
-          )}
-        </div>
-      </header>
+      <WatchHeader backTo={`/watch/${tournamentId}`} backLabel={tournament.name} live={isLive} wide />
 
       <div className="max-w-2xl lg:max-w-4xl mx-auto px-4 sm:px-6 py-6">
         {error && (
@@ -179,7 +168,7 @@ export default function VolleyballWatchMatch() {
         )}
 
         {/* Score header */}
-        <div className="rounded-xl border border-line bg-panel p-5 mb-4">
+        <div className="watch-card p-5 mb-4">
           {[
             { side: 'A', team: teamA, sets: setsA, now: currentSet?.a },
             { side: 'B', team: teamB, sets: setsB, now: currentSet?.b },
@@ -191,7 +180,7 @@ export default function VolleyballWatchMatch() {
               </span>
               <span className="flex items-baseline gap-3">
                 {now !== undefined && <span className="text-lg font-display text-ink-dim">{now}</span>}
-                <span className="text-3xl font-display font-bold text-accent w-8 text-right">{sets}</span>
+                <span className="text-4xl sm:text-5xl font-display font-bold text-accent w-8 text-right">{sets}</span>
               </span>
             </div>
           ))}
@@ -231,7 +220,7 @@ export default function VolleyballWatchMatch() {
 
         {/* Set by set */}
         {(finishedSets.length > 0 || currentSet) && (
-          <div className="rounded-xl border border-line bg-panel p-3 mb-4 overflow-x-auto">
+          <div className="watch-card p-3 mb-4 overflow-x-auto">
             <p className="text-xs font-semibold text-ink-faint uppercase mb-2">Set by set</p>
             <table className="w-full text-sm">
               <thead>
@@ -277,7 +266,7 @@ export default function VolleyballWatchMatch() {
 
         {/* Live court */}
         {isLive && snap && snap.rotationA?.length > 0 && (
-          <div className="rounded-xl border border-line bg-panel p-3 mb-4">
+          <div className="watch-card p-3 mb-4">
             <p className="text-xs font-semibold text-ink-faint uppercase mb-2">On court</p>
             <div className="relative w-full mx-auto" style={{ aspectRatio: '22 / 13', maxWidth: 640 }}>
               <VolleyballCourt
@@ -338,7 +327,7 @@ function WatchBoxScore({ side, team, roster, events, playedIds, liberoId, showAl
   if (rows.length === 0) return null
 
   return (
-    <div className="rounded-xl border border-line bg-panel overflow-hidden">
+    <div className="watch-card overflow-hidden">
       <div className="px-4 py-2.5 border-b border-line flex items-center gap-2">
         <span className={`w-2 h-2 rounded-full shrink-0 ${TEAM_CLASS[side].bg}`} />
         <span className="font-medium text-ink truncate">{team?.name ?? 'TBD'}</span>

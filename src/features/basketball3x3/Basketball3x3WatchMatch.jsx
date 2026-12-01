@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import WatchHeader from '../../components/WatchHeader'
 import { useParams, Link } from 'react-router-dom'
 import { getTournament, getTeamsForTournament, getRosterForTeam } from '../../lib/adminData'
 import { getMatch, getMatchBoxScore } from '../../lib/matchesData'
@@ -127,26 +128,14 @@ export default function Basketball3x3WatchMatch() {
 
   return (
     <div className="min-h-screen bg-void">
-      <header className="border-b border-line bg-panel">
-        <div className="max-w-2xl lg:max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-          <Link to={`/watch/${tournamentId}`} className="text-sm text-ink-faint hover:text-ink-dim truncate">
-            ← {tournament.name}
-          </Link>
-          {isLive && (
-            <span className="text-xs font-medium text-live flex items-center gap-1 shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-live animate-pulse" />
-              LIVE
-            </span>
-          )}
-        </div>
-      </header>
+      <WatchHeader backTo={`/watch/${tournamentId}`} backLabel={tournament.name} live={isLive} wide />
 
       <div className="max-w-2xl lg:max-w-4xl mx-auto px-4 sm:px-6 py-6">
         {error && (
           <div className="mb-4 rounded-lg border border-live bg-live-soft px-3 py-2 text-sm text-live">{error}</div>
         )}
 
-        <div className="rounded-xl border border-line bg-panel p-5 mb-4">
+        <div className="watch-card p-5 mb-4">
           {isLive && snap && (
             <p className="text-center text-4xl font-display font-bold tabular-nums text-ink mb-1">
               {snap.inOT ? 'OVERTIME' : formatClock(clockMs)}
@@ -202,7 +191,7 @@ export default function Basketball3x3WatchMatch() {
               { side: 'A', team: teamA, ids: snap.onCourtA },
               { side: 'B', team: teamB, ids: snap.onCourtB },
             ].map(({ side, team, ids }) => (
-              <div key={side} className="rounded-xl border border-line bg-panel p-3">
+              <div key={side} className="watch-card p-3">
                 <p className="text-xs font-semibold text-ink-faint uppercase mb-2 truncate">{team?.name} on court</p>
                 <div className="space-y-1">
                   {(ids ?? []).map((id) => {
@@ -231,7 +220,7 @@ export default function Basketball3x3WatchMatch() {
               const rows = boxScore.filter((b) => b.teamId === id).sort((a, b) => b.points - a.points)
               if (rows.length === 0) return null
               return (
-                <div key={id} className="rounded-xl border border-line bg-panel overflow-hidden">
+                <div key={id} className="watch-card overflow-hidden">
                   <div className="px-4 py-2.5 border-b border-line font-medium text-ink truncate">{team?.name}</div>
                   <table className="w-full text-xs">
                     <thead>

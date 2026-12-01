@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import WatchHeader from '../../components/WatchHeader'
 import { useParams, Link } from 'react-router-dom'
 import { getTournament, getTeamsForTournament, getEvent } from '../../lib/adminData'
 import { getMatchesForTournament, computeStandings } from '../../lib/matchesData'
@@ -76,27 +77,18 @@ export default function WatchTournament() {
 
   return (
     <div className="min-h-screen bg-void">
-      <header className="border-b border-line bg-panel">
-        <div className="max-w-2xl lg:max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
-          <Link to="/watch" className="text-sm text-ink-faint hover:text-ink-dim">
-            ← All tournaments
-          </Link>
-          {liveCount > 0 && (
-            <span className="text-xs font-medium text-live flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-live animate-pulse" />
-              {liveCount} live now
-            </span>
-          )}
-        </div>
-      </header>
+      <WatchHeader backTo="/watch" backLabel="All tournaments" status={liveCount > 0 ? `${liveCount} live now` : null} wide />
 
       <div className="max-w-2xl lg:max-w-4xl mx-auto px-4 py-8">
-        <h1 className="text-2xl font-display font-bold tracking-wide text-ink mb-1">{tournament.name}</h1>
-        <p className="text-xs text-ink-faint mb-4">
-          <span className="inline-flex items-center gap-1 align-middle"><SportIcon sport={sportConfig.key} className="w-3.5 h-3.5" />{sportConfig.label}</span>
+        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent mb-2">
+          <SportIcon sport={sportConfig.key} className="w-4 h-4" />{sportConfig.label}
+        </p>
+        <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-wide text-ink mb-1">{tournament.name}</h1>
+        <p className="text-sm text-white/50 mb-6">
+          Live scores, schedule and standings
           {event && (
             <>
-              {' · '}
+              {' · part of '}
               <Link to={`/watch/events/${event.id}`} className="text-accent hover:text-accent-strong">
                 {event.name}
               </Link>
@@ -110,15 +102,15 @@ export default function WatchTournament() {
           </div>
         )}
 
-        <div className="flex gap-1 mb-4 border-b border-line overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex gap-2 mb-5 overflow-x-auto overflow-y-hidden pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {['games', 'standings', 'schedule', 'bracket', 'leaders'].map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`px-3 py-2 text-sm font-medium border-b-2 transition whitespace-nowrap ${
+              className={`px-4 py-2 text-sm font-medium rounded-full transition whitespace-nowrap ${
                 tab === t
-                  ? 'border-accent text-accent'
-                  : 'border-transparent text-ink-faint hover:text-ink-dim'
+                  ? 'bg-accent text-on-accent'
+                  : 'border border-white/10 bg-white/[0.03] text-white/65 hover:text-white hover:border-accent/50'
               }`}
             >
               {t === 'games' ? 'Games' : t === 'standings' ? 'Standings' : t === 'schedule' ? 'Round-Robin' : t === 'bracket' ? 'Bracket' : 'Leaders'}
@@ -297,8 +289,8 @@ function WatchMatchRow({ match, teamName, tournamentId }) {
   const isWatchable = match.status === 'live' || match.status === 'completed'
 
   const content = (
-    <div className="flex items-center justify-between rounded-lg border border-line bg-panel px-4 py-3 text-sm">
-      <div className="flex items-center gap-2">
+    <div className={`watch-card flex items-center justify-between gap-3 px-4 py-3.5 text-sm ${match.status === 'live' ? '!border-live/50' : ''}`}>
+      <div className="flex items-center gap-2 min-w-0 flex-wrap">
         <span className={match.winnerTeamId === match.teamAId ? 'font-semibold text-ink' : 'text-ink-dim'}>
           {teamName(match.teamAId)}
         </span>
@@ -309,10 +301,10 @@ function WatchMatchRow({ match, teamName, tournamentId }) {
       </div>
       <div className="text-xs flex items-center gap-2">
         {match.status === 'completed' && (
-          <span className="text-ink-dim">{match.teamAScore} - {match.teamBScore}</span>
+          <span className="font-display text-base font-bold text-ink tabular-nums">{match.teamAScore} - {match.teamBScore}</span>
         )}
         {match.status === 'scheduled' && <span className="text-ink-faint">Scheduled</span>}
-        {match.status === 'live' && <span className="text-live font-medium">● LIVE</span>}
+        {match.status === 'live' && <span className="inline-flex items-center gap-1 rounded-full border border-live/40 bg-live-soft px-2 py-0.5 text-[11px] font-semibold text-live"><span className="w-1.5 h-1.5 rounded-full bg-live animate-pulse" />LIVE</span>}
         {match.status === 'bye' && <span className="text-ink-faint">Bye</span>}
         {match.status === 'forfeit' && <span className="text-live">Forfeit ({teamName(match.forfeitTeamId)})</span>}
         {isWatchable && <span className="text-accent font-medium">View →</span>}
@@ -321,7 +313,7 @@ function WatchMatchRow({ match, teamName, tournamentId }) {
   )
 
   return isWatchable ? (
-    <Link to={`/watch/${tournamentId}/match/${match.id}`} className="block hover:border-accent rounded-lg transition">
+    <Link to={`/watch/${tournamentId}/match/${match.id}`} className="block rounded-2xl hover:[&>div]:border-accent/60 transition">
       {content}
     </Link>
   ) : (

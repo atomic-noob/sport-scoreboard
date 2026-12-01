@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import WatchHeader from '../../components/WatchHeader'
 import { useParams, Link } from 'react-router-dom'
 import { getTournament, getTeamsForTournament, getRosterForTeam } from '../../lib/adminData'
 import { getMatch } from '../../lib/matchesData'
@@ -137,19 +138,7 @@ export default function TableTennisWatchMatch() {
 
   return (
     <div className="min-h-screen bg-void">
-      <header className="border-b border-line bg-panel">
-        <div className="max-w-2xl lg:max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-          <Link to={`/watch/${tournamentId}`} className="text-sm text-ink-faint hover:text-ink-dim truncate">
-            ← {tournament.name}
-          </Link>
-          {isLive && (
-            <span className="text-xs font-medium text-live flex items-center gap-1 shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-live animate-pulse" />
-              LIVE
-            </span>
-          )}
-        </div>
-      </header>
+      <WatchHeader backTo={`/watch/${tournamentId}`} backLabel={tournament.name} live={isLive} wide />
 
       <div className="max-w-2xl lg:max-w-4xl mx-auto px-4 sm:px-6 py-6">
         {error && (
@@ -157,7 +146,7 @@ export default function TableTennisWatchMatch() {
         )}
 
         {/* Score header */}
-        <div className="rounded-xl border border-line bg-panel p-5 mb-4">
+        <div className="watch-card p-5 mb-4">
           {[
             { side: 'A', team: teamA, games: gamesA, now: current?.a, players: playersA },
             { side: 'B', team: teamB, games: gamesB, now: current?.b, players: playersB },
@@ -218,7 +207,7 @@ export default function TableTennisWatchMatch() {
 
         {/* Game by game */}
         {rows.length > 0 && (
-          <div className="rounded-xl border border-line bg-panel p-3 mb-4 overflow-x-auto">
+          <div className="watch-card p-3 mb-4 overflow-x-auto">
             <p className="text-xs font-semibold text-ink-faint uppercase mb-2">Game by game</p>
             <table className="w-full text-sm">
               <thead>
@@ -259,7 +248,7 @@ export default function TableTennisWatchMatch() {
 
         {/* Live court */}
         {isLive && snap && playersA.length > 0 && playersB.length > 0 && (
-          <div className="rounded-xl border border-line bg-panel p-3 mb-4">
+          <div className="watch-card p-3 mb-4">
             <p className="text-xs font-semibold text-ink-faint uppercase mb-2">On court</p>
             <div className="relative w-full mx-auto" style={{ aspectRatio: '300 / 170', maxWidth: 640 }}>
               <TableTennisCourt state={gs} playersA={playersA} playersB={playersB} flipped={!!snap.flipped} perSide={perSide} />

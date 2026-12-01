@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react'
+import WatchHeader from '../../components/WatchHeader'
 import { useParams, Link } from 'react-router-dom'
 import { getTournament, getTeamsForTournament, getRosterForTeam } from '../../lib/adminData'
 import { getMatch, getMatchBoxScore } from '../../lib/matchesData'
@@ -172,19 +173,7 @@ export default function BasketballWatchMatch() {
 
   return (
     <div className="min-h-screen bg-void">
-      <header className="border-b border-line bg-panel">
-        <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
-          <Link to={`/watch/${tournamentId}`} className="text-sm text-ink-faint hover:text-ink-dim">
-            ← {tournament.name}
-          </Link>
-          {match.status === 'live' && (
-            <span className="text-xs font-medium text-live flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-live animate-pulse" />
-              LIVE
-            </span>
-          )}
-        </div>
-      </header>
+      <WatchHeader backTo={`/watch/${tournamentId}`} backLabel={tournament.name} live={match.status === 'live'} />
 
       <div className="max-w-2xl mx-auto px-4 py-6">
         {error && (
@@ -194,14 +183,14 @@ export default function BasketballWatchMatch() {
         )}
 
         {/* Score header */}
-        <div className="rounded-xl border border-line bg-panel p-5 mb-4">
+        <div className="watch-card p-5 mb-4">
           <div className="flex items-center justify-between mb-1">
             <span className="font-medium text-ink">{teamA?.name ?? 'TBD'}</span>
-            <span className="text-3xl font-display font-bold text-accent">{scoreA}</span>
+            <span className="text-4xl sm:text-5xl font-display font-bold text-accent">{scoreA}</span>
           </div>
           <div className="flex items-center justify-between">
             <span className="font-medium text-ink">{teamB?.name ?? 'TBD'}</span>
-            <span className="text-3xl font-display font-bold text-accent">{scoreB}</span>
+            <span className="text-4xl sm:text-5xl font-display font-bold text-accent">{scoreB}</span>
           </div>
 
           <div className="border-t border-line mt-3 pt-3 text-center">
@@ -281,7 +270,7 @@ function BoxScoreTable({ teamName, teamId, boxScore }) {
   if (rows.length === 0) return null
 
   return (
-    <div className="rounded-xl border border-line bg-panel p-3 overflow-x-auto">
+    <div className="watch-card p-3 overflow-x-auto">
       <p className="text-xs font-semibold text-ink-faint uppercase mb-2 truncate">{teamName}</p>
       <table className="w-full text-xs">
         <thead>
@@ -321,7 +310,7 @@ function BoxScoreTable({ teamName, teamId, boxScore }) {
 
 function TeamBox({ teamName, lineup, stats }) {
   return (
-    <div className="rounded-xl border border-line bg-panel p-3">
+    <div className="watch-card p-3">
       <p className="text-xs font-semibold text-ink-faint uppercase mb-2 truncate">{teamName}</p>
       <div className="space-y-1">
         {lineup.map((player) => {
