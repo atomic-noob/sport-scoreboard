@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react'
+import SportBackdrop from '../../components/SportBackdrop'
 import WatchHeader from '../../components/WatchHeader'
 import { useParams, Link } from 'react-router-dom'
 import { getTournament, getTeamsForTournament, getRosterForTeam } from '../../lib/adminData'
@@ -172,7 +173,8 @@ export default function BasketballWatchMatch() {
   const scoreB = isCompleted || isForfeit ? match.teamBScore ?? 0 : liveScore(allBIds)
 
   return (
-    <div className="min-h-screen bg-void">
+    <div className="min-h-screen bg-void isolate">
+      <SportBackdrop />
       <WatchHeader backTo={`/watch/${tournamentId}`} backLabel={tournament.name} live={match.status === 'live'} />
 
       <div className="max-w-2xl mx-auto px-4 py-6">

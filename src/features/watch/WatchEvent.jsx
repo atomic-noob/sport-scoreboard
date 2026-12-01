@@ -4,9 +4,10 @@ import { ArrowRight, CalendarDays, Layers } from 'lucide-react'
 import { getEvent, getTournamentsForEvent } from '../../lib/adminData'
 import { SPORT_LIST, getSportConfig } from '../../lib/sportConfig'
 import SportIcon from '../../components/SportIcon'
+import SportBackdrop from '../../components/SportBackdrop'
+import WatchHeader from '../../components/WatchHeader'
 
-const glass = 'rounded-2xl border border-white/10 bg-white/5 backdrop-blur'
-const BG = { background: 'radial-gradient(125% 125% at 50% 10%, #000000 40%, #072607 100%)' }
+const glass = 'watch-card'
 
 export default function WatchEvent() {
   const { eventId } = useParams()
@@ -25,7 +26,7 @@ export default function WatchEvent() {
 
   if (!event) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4" style={BG}>
+      <div className="min-h-screen bg-void flex items-center justify-center px-4">
         {error ? (
           <div className="rounded-xl border border-live bg-live-soft px-4 py-2.5 text-sm text-live">{error}</div>
         ) : (
@@ -38,17 +39,13 @@ export default function WatchEvent() {
   const sports = SPORT_LIST.filter((s) => tournaments.some((t) => t.sport === s.key))
 
   return (
-    <div className="min-h-screen text-white" style={BG}>
-      <header className="border-b border-white/10">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
-          <Link to="/watch" className="text-sm text-white/50 hover:text-white/80">← All tournaments</Link>
-          <span className="font-display font-bold tracking-wide text-emerald-400">Sylve</span>
-        </div>
-      </header>
+    <div className="min-h-screen bg-void isolate text-white">
+      <SportBackdrop />
+      <WatchHeader backTo="/watch" backLabel="All tournaments" />
 
       <div className="max-w-4xl mx-auto px-5 sm:px-8 py-10">
         <div className="flex items-start gap-4 mb-3">
-          <span className="w-12 h-12 rounded-xl border border-emerald-400/30 bg-emerald-400/10 text-emerald-300 flex items-center justify-center shrink-0">
+          <span className="w-12 h-12 rounded-xl border border-accent/30 bg-accent/10 text-accent flex items-center justify-center shrink-0">
             <Layers className="w-6 h-6" />
           </span>
           <div className="min-w-0">
@@ -72,7 +69,7 @@ export default function WatchEvent() {
           return (
             <section key={s.key} className="mt-8">
               <h2 className="flex items-center gap-2.5 font-medium mb-3">
-                <span className="w-9 h-9 rounded-lg border border-emerald-400/30 bg-emerald-400/10 text-emerald-300 flex items-center justify-center">
+                <span className="w-9 h-9 rounded-lg border border-accent/30 bg-accent/10 text-accent flex items-center justify-center">
                   <SportIcon sport={s.key} className="w-5 h-5" />
                 </span>
                 {s.label}
@@ -92,7 +89,7 @@ export default function WatchEvent() {
                         {t.startDate && <> · starts {t.startDate}</>}
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-emerald-400 transition group-hover:translate-x-1" />
+                    <ArrowRight className="w-4 h-4 text-accent transition group-hover:translate-x-1" />
                   </Link>
                 ))}
               </div>
