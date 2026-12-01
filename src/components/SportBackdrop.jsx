@@ -17,7 +17,7 @@ const ITEMS = [
 
 export default function SportBackdrop() {
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden text-white/[0.055]" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden text-emerald-500/[0.2]" aria-hidden="true">
       {ITEMS.map(([sport, left, top, size, rot], i) => (
         <SportIcon
           key={i}

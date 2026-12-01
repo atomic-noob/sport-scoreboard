@@ -55,7 +55,7 @@ export default function FeedbackButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-[#0c140c]/95 px-4 py-2.5 text-sm font-semibold text-emerald-300 shadow-lg shadow-black/40 backdrop-blur hover:bg-emerald-400/10 transition"
+        className="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-panel/95 px-4 py-2.5 text-sm font-semibold text-accent-strong shadow-lg shadow-black/20 backdrop-blur hover:bg-accent-soft transition"
       >
         <MessageSquarePlus className="w-4 h-4" aria-hidden="true" />
         Feedback
