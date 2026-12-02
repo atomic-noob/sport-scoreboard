@@ -82,7 +82,7 @@ body {
   --color-accent-soft: #d1fae5;
   --color-live-soft: #fde8e9;
 }
-:root[data-theme="light"] .bg-void { background: radial-gradient(125% 125% at 50% 10%, #ffffff 40%, var(--void-tint, #d6f0e2) 100%) fixed; }
+:root[data-theme="light"] .bg-void { background: radial-gradient(125% 125% at 50% 10%, var(--void-base, #ffffff) 40%, var(--void-tint, #d6f0e2) 100%) fixed; }
 :root[data-theme="light"] .watch-card {
   border-color: rgb(11 31 23 / 0.1);
   background: #ffffff;

@@ -8,6 +8,7 @@ export const DEFAULT_ACCENT = '#10b981'
 export const COLORWAYS = [
   {
     key: 'bottle-bone',
+    mode: 'dark',
     name: 'Bottle green and bone',
     swatch: ['#006a4e', '#e3dac9', '#e34234'],
     vars: {
@@ -19,6 +20,39 @@ export const COLORWAYS = [
       '--color-emerald-200': '#f3ecde', '--color-emerald-300': '#ece3d2', '--color-emerald-400': '#efe7d8', '--color-emerald-500': '#e3dac9',
       '--color-emerald-600': '#d3c8b0', '--color-emerald-700': '#0b6a4f', '--color-emerald-800': '#005a43', '--color-emerald-900': '#003d2e',
       '--color-scrim': '#00241a', '--void-base': '#006a4e', '--void-tint': '#003a2b',
+    },
+  },
+  {
+    key: 'sand-cobalt',
+    mode: 'light',
+    name: 'Sand, terracotta, cobalt',
+    swatch: ['#c2b280', '#e2725b', '#0047ab'],
+    vars: {
+      '--color-page': '#f3ecd9', '--color-panel': '#faf5e6', '--color-panel-alt': '#ede4cc', '--color-panel-raised': '#e8dec2',
+      '--color-line': '#d9cca3', '--color-line-strong': '#c2b280',
+      '--color-ink': '#1f1a10', '--color-ink-dim': '#51482f', '--color-ink-faint': '#7a6f52',
+      '--color-white': '#1f1a10', '--color-black': '#f7f1e1',
+      '--color-accent': '#0047ab', '--color-accent-strong': '#003a8c', '--color-accent-soft': '#dbe6f7', '--color-on-accent': '#ffffff',
+      '--color-live': '#b7432b', '--color-live-soft': '#f6ddd3', '--color-on-live': '#ffffff',
+      '--color-emerald-200': '#0b2f6b', '--color-emerald-300': '#0a3d8f', '--color-emerald-400': '#0047ab', '--color-emerald-500': '#0047ab',
+      '--color-emerald-600': '#003a8c', '--color-emerald-700': '#00306f', '--color-emerald-800': '#002856', '--color-emerald-900': '#001f45',
+      '--color-scrim': '#2a2310', '--void-base': '#f7f1e1', '--void-tint': '#e8dcbc',
+    },
+  },
+  {
+    key: 'indigo-celadon',
+    mode: 'dark',
+    name: 'Indigo, celadon, gold',
+    swatch: ['#4b0082', '#ace1af', '#d4af37'],
+    vars: {
+      '--color-page': '#150a2b', '--color-panel': '#1d0f3a', '--color-panel-alt': '#231245', '--color-panel-raised': '#2d1a56',
+      '--color-line': '#3d2a6b', '--color-line-strong': '#54408a',
+      '--color-ink': '#f3eefb', '--color-ink-dim': '#c9bfe0', '--color-ink-faint': '#9a8cbc',
+      '--color-accent': '#ace1af', '--color-accent-strong': '#8fcf94', '--color-accent-soft': '#2e1b5c', '--color-on-accent': '#14102a',
+      '--color-live': '#d4af37', '--color-live-soft': '#4a3a12', '--color-on-live': '#1a1a14',
+      '--color-emerald-200': '#e6f6e7', '--color-emerald-300': '#c9ecca', '--color-emerald-400': '#b7e6ba', '--color-emerald-500': '#ace1af',
+      '--color-emerald-600': '#8fcf94', '--color-emerald-700': '#4b2a96', '--color-emerald-800': '#34206a', '--color-emerald-900': '#231245',
+      '--color-scrim': '#0a0418', '--void-base': '#2b1260', '--void-tint': '#12072a',
     },
   },
 ]
@@ -91,7 +125,7 @@ const VARS = [
 export function applyAppearance({ mode, accent, scheme }) {
   const root = document.documentElement
   const cw = COLORWAYS.find((c) => c.key === scheme)
-  const light = !cw && mode === 'light'
+  const light = cw ? cw.mode === 'light' : mode === 'light'
   if (light) root.setAttribute('data-theme', 'light')
   else root.removeAttribute('data-theme')
 

@@ -7,7 +7,7 @@ import ThemeToggle from './ThemeToggle'
  */
 export default function WatchHeader({ backTo, backLabel, live = false, status = null, wide = false }) {
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-black/60 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-white/10 bg-page/80 backdrop-blur">
       <div className={`${wide ? 'max-w-2xl lg:max-w-4xl' : 'max-w-2xl'} mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3`}>
         <div className="flex items-center gap-3 min-w-0">
           <Link to="/" aria-label="Sylve home" className="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-accent text-on-accent font-display font-bold">
