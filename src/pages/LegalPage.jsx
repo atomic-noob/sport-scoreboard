@@ -7,8 +7,7 @@ export default function LegalPage({ title, children }) {
   return (
     <div className="min-h-screen w-full relative overflow-hidden text-white">
       <div
-        className="fixed inset-0 z-0"
-        style={{ background: 'radial-gradient(125% 125% at 50% 10%, #000000 40%, #072607 100%)' }}
+        className="fixed inset-0 z-0 bg-void"
       />
       <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 py-10">
         <div className="flex items-center justify-between mb-6">

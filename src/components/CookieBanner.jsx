@@ -36,7 +36,7 @@ export default function CookieBanner() {
         <div className="flex gap-2">
           <button
             onClick={() => choose('accepted')}
-            className="flex-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-medium py-2 transition"
+            className="flex-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-on-accent text-sm font-medium py-2 transition"
           >
             Accept
           </button>

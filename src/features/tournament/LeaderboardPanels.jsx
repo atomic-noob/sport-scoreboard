@@ -42,7 +42,7 @@ export function PlayerLeaderboards({ tournamentId, tournament, sportConfig }) {
             onClick={() => { setStat(s.key); setExpanded(false) }}
             className={`text-xs font-medium rounded-full px-3 py-1.5 transition ${
               stat === s.key
-                ? 'bg-accent text-white'
+                ? 'bg-accent text-[#ffffff]'
                 : 'bg-panel border border-line text-ink-dim hover:border-accent'
             }`}
           >
@@ -154,7 +154,7 @@ export function TeamLeaderboards({ tournamentId, sportConfig }) {
             onClick={() => { setStat(s.key); setExpanded(false) }}
             className={`text-xs font-medium rounded-full px-3 py-1.5 transition ${
               stat === s.key
-                ? 'bg-accent text-white'
+                ? 'bg-accent text-[#ffffff]'
                 : 'bg-panel border border-line text-ink-dim hover:border-accent'
             }`}
           >

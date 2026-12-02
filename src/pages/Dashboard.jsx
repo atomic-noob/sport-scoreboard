@@ -21,8 +21,7 @@ export default function Dashboard() {
     <div className="min-h-[calc(100vh-3.5rem)] w-full relative overflow-hidden text-white">
       {/* Emerald Void */}
       <div
-        className="fixed inset-0 z-0"
-        style={{ background: 'radial-gradient(125% 125% at 50% 10%, #000000 40%, #072607 100%)' }}
+        className="fixed inset-0 z-0 bg-void"
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-10">
@@ -37,7 +36,7 @@ export default function Dashboard() {
             href="/watch"
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-medium px-4 py-2 transition flex items-center gap-1.5"
+            className="shrink-0 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-on-accent text-sm font-medium px-4 py-2 transition flex items-center gap-1.5"
           >
             <Tv className="w-4 h-4" /> Watch live
           </a>

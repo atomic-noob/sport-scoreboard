@@ -520,7 +520,7 @@ export default function Basketball3x3MatchSimulate() {
           <button
             onClick={toggleClock}
             disabled={ended || needsOT || inOT}
-            className={`col-span-2 rounded-lg py-2.5 font-medium transition disabled:opacity-40 ${running ? 'bg-live text-white' : 'bg-accent text-on-accent hover:bg-accent-strong'}`}
+            className={`col-span-2 rounded-lg py-2.5 font-medium transition disabled:opacity-40 ${running ? 'bg-live text-[#ffffff]' : 'bg-accent text-on-accent hover:bg-accent-strong'}`}
           >
             {running ? 'Stop clock' : 'Start clock'}
           </button>
@@ -661,7 +661,7 @@ export default function Basketball3x3MatchSimulate() {
 
       {/* Substitution sheet */}
       {subSheet && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-4" onClick={() => setSubSheet(null)}>
+        <div className="fixed inset-0 z-50 bg-[#000000]/60 flex items-end sm:items-center justify-center p-4" onClick={() => setSubSheet(null)}>
           <div className="w-full max-w-sm rounded-xl border border-line bg-panel p-4" onClick={(e) => e.stopPropagation()}>
             <p className="font-medium text-ink mb-1">Substitution</p>
             <p className="text-xs text-ink-faint mb-3">Who comes in for {byId.get(subSheet.outId)?.name}?</p>

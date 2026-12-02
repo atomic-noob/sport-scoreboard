@@ -771,7 +771,7 @@ const STAT_BTN_COLORS = {
 /** Simple modal used for the substitute picker. */
 function Sheet({ title, onClose, children }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-3" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#000000]/50 p-3" onClick={onClose}>
       <div
         className="w-full max-w-md max-h-[85dvh] overflow-y-auto rounded-xl border border-line bg-panel p-4"
         onClick={(e) => e.stopPropagation()}
@@ -1023,7 +1023,7 @@ function BasketballCourt({ portrait, lineupA, lineupB, playerStats, foulLimit, s
             {p.name}
           </span>
           {fouledOut ? (
-            <span className="absolute top-0 right-0 bg-live text-white rounded-bl" style={{ fontSize: 8, padding: '1px 3px' }}>
+            <span className="absolute top-0 right-0 bg-live text-[#ffffff] rounded-bl" style={{ fontSize: 8, padding: '1px 3px' }}>
               OUT
             </span>
           ) : (
@@ -1097,7 +1097,7 @@ function BasketballCourt({ portrait, lineupA, lineupB, playerStats, foulLimit, s
 
 function PotgOverlay({ teamA, teamB, scoreA, scoreB, candidates, playerStats, potgPlayerId, onSelect, onConfirm, onBack, saving, error }) {
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-[#000000]/40 flex items-center justify-center p-4 z-50">
       <div className="bg-panel rounded-xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden">
         <div className="px-4 py-3 border-b border-line">
           <h2 className="font-bold text-ink">Player of the Game</h2>
@@ -1173,7 +1173,7 @@ const ACTION_LABEL = {
 function ActionLogOverlay({ actionLog, playerName, teamName, onClose }) {
   const reversed = [...actionLog].reverse()
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-[#000000]/40 flex items-center justify-center p-4 z-50">
       <div className="bg-panel rounded-xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden">
         <div className="px-4 py-3 border-b border-line flex items-center justify-between">
           <h2 className="font-bold text-ink">Game Log</h2>

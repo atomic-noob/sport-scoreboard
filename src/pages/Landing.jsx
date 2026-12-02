@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import { getTournaments } from '../lib/adminData'
 import { supabase } from '../lib/supabaseClient'
 import { Tv, Trophy, BarChart3, Layers, Zap, Check, WifiOff, Medal, Users, ChevronDown, ChevronLeft, ChevronRight, CalendarDays } from 'lucide-react'
+import ThemeToggle from '../components/ThemeToggle'
 import SportIcon from '../components/SportIcon'
 import { OPEN_COOKIE_SETTINGS } from '../lib/cookieConsent'
 
@@ -366,7 +367,7 @@ function SportsCarousel({ cta }) {
             ))}
           </ul>
           <div className="flex flex-wrap items-center gap-3">
-            <Link to={cta} className="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-medium px-5 py-2.5 text-sm transition">
+            <Link to={cta} className="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-on-accent font-medium px-5 py-2.5 text-sm transition">
               Run a {card.title} tournament
             </Link>
             <Link to="/watch" className="rounded-lg border border-white/20 text-white/80 hover:bg-white/10 font-medium px-5 py-2.5 text-sm transition">
@@ -438,7 +439,7 @@ function DeviceFrame({ k }) {
   if (k === 'laptop') {
     return (
       <div className="w-[min(78vw,560px)]">
-        <div className="rounded-t-2xl border-[7px] border-b-0 border-white/15 bg-black overflow-hidden">
+        <div className="rounded-t-2xl border-[7px] border-b-0 border-white/15 bg-[#050a05] overflow-hidden">
           <img src="/landing/laptop.webp" alt="Tournament page with schedule and standings on a laptop" loading="lazy" draggable="false" className="block w-full aspect-[16/10] object-cover object-top" />
         </div>
         <div className="h-3 w-[104%] -ml-[2%] rounded-b-2xl bg-gradient-to-b from-white/25 to-white/10" />
@@ -447,13 +448,13 @@ function DeviceFrame({ k }) {
   }
   if (k === 'tablet') {
     return (
-      <div className="w-[min(60vw,300px)] rounded-[1.6rem] border-[9px] border-white/15 bg-black overflow-hidden">
+      <div className="w-[min(60vw,300px)] rounded-[1.6rem] border-[9px] border-white/15 bg-[#050a05] overflow-hidden">
         <img src="/landing/tablet.webp" alt="Live pickleball score and court on a tablet" loading="lazy" draggable="false" className="block w-full aspect-[820/1000] object-cover object-top" />
       </div>
     )
   }
   return (
-    <div className="w-[min(44vw,210px)] rounded-[2.2rem] border-[7px] border-white/15 bg-black overflow-hidden">
+    <div className="w-[min(44vw,210px)] rounded-[2.2rem] border-[7px] border-white/15 bg-[#050a05] overflow-hidden">
       <img src="/landing/winner.webp" alt="Winner board with the MVP and quarter scores on a phone" loading="lazy" draggable="false" className="block w-full aspect-[390/844] object-cover object-top" />
     </div>
   )
@@ -730,7 +731,7 @@ export default function Landing() {
   const liveCount = matches.filter((m) => m.status === 'live').length
   const cta = user ? '/dashboard' : '/login'
   const glass = 'rounded-2xl border border-white/10 bg-white/5 backdrop-blur'
-  const outline = { WebkitTextStroke: '1.5px rgba(52,211,153,0.35)', color: 'transparent' }
+  const outline = { WebkitTextStroke: '1.5px color-mix(in srgb, var(--color-accent) 35%, transparent)', color: 'transparent' }
 
   return (
     <div className="min-h-screen w-full relative overflow-hidden text-white">
@@ -749,8 +750,7 @@ export default function Landing() {
       `}</style>
 
       <div
-        className="fixed inset-0 z-0"
-        style={{ background: 'radial-gradient(125% 125% at 50% 10%, #000000 40%, #072607 100%)' }}
+        className="fixed inset-0 z-0 bg-void"
       />
 
       <div className="relative z-10">
@@ -759,7 +759,8 @@ export default function Landing() {
           <Link to="/" className="text-xl font-display font-bold tracking-wide text-emerald-400">Sylve</Link>
           <div className="flex items-center gap-2 sm:gap-3 text-sm">
             <Link to="/watch" className="px-3 py-2 text-white/70 hover:text-white transition"><span className="inline-flex items-center gap-1.5"><Tv className="w-4 h-4" /> Watch live</span></Link>
-            <Link to={cta} className="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-medium px-4 py-2 transition">
+            <ThemeToggle />
+            <Link to={cta} className="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-on-accent font-medium px-4 py-2 transition">
               {user ? 'Dashboard' : 'Sign in'}
             </Link>
           </div>
@@ -786,7 +787,7 @@ export default function Landing() {
                     aria-selected={sport === key}
                     onClick={() => setSport(key)}
                     className={`shrink-0 whitespace-nowrap rounded-full px-3 sm:px-4 py-1.5 text-sm font-medium transition ${
-                      sport === key ? 'bg-emerald-500 text-black' : 'text-white/70 hover:text-white'
+                      sport === key ? 'bg-emerald-500 text-on-accent' : 'text-white/70 hover:text-white'
                     }`}
                   >
                     <span className="inline-flex items-center gap-1.5"><SportIcon sport={key} className="w-4 h-4" />{v.label}</span>
@@ -809,7 +810,7 @@ export default function Landing() {
                 Run tournaments, score from your phone, and let anyone watch along. No accounts for spectators, no spreadsheets for you.
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link to={cta} className="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-medium px-7 py-3.5 transition">
+                <Link to={cta} className="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-on-accent font-medium px-7 py-3.5 transition">
                   Run a tournament
                 </Link>
                 <Link to="/watch" className="rounded-lg border border-white/20 text-white/80 hover:bg-white/10 font-medium px-7 py-3.5 transition">
@@ -966,7 +967,7 @@ export default function Landing() {
             <h2 className="relative text-3xl sm:text-5xl font-display font-bold tracking-wide mb-3">Ready for the first whistle?</h2>
             <p className="relative text-white/60 mb-2">Set up in minutes. Share one link.</p>
             <p className="relative text-white/40 text-sm mb-7">Free while we are in testing. Want to be a tester? <a href="mailto:atomicgladiator324@gmail.com" className="text-emerald-300 hover:text-emerald-200 underline">atomicgladiator324@gmail.com</a></p>
-            <Link to={cta} className="relative rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-medium px-8 py-3.5 transition inline-block">
+            <Link to={cta} className="relative rounded-lg bg-emerald-500 hover:bg-emerald-400 text-on-accent font-medium px-8 py-3.5 transition inline-block">
               Get started
             </Link>
           </div>

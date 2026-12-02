@@ -88,8 +88,7 @@ export default function Login() {
     <div className="min-h-screen w-full relative overflow-hidden text-white">
       {/* Emerald Void */}
       <div
-        className="fixed inset-0 z-0"
-        style={{ background: 'radial-gradient(125% 125% at 50% 10%, #000000 40%, #072607 100%)' }}
+        className="fixed inset-0 z-0 bg-void"
       />
 
       <div className="relative z-10 min-h-screen grid lg:grid-cols-2">
@@ -203,7 +202,7 @@ export default function Login() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-semibold py-3 transition disabled:opacity-50"
+                  className="w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-on-accent font-semibold py-3 transition disabled:opacity-50"
                 >
                   {loading ? 'Please wait...' : mode === 'signin' ? 'Sign in' : 'Create account'}
                 </button>

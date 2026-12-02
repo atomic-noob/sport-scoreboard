@@ -54,8 +54,7 @@ export default function EventsHome() {
   return (
     <div className="min-h-[calc(100vh-3.5rem)] w-full relative overflow-hidden text-white">
       <div
-        className="fixed inset-0 z-0"
-        style={{ background: 'radial-gradient(125% 125% at 50% 10%, #000000 40%, #072607 100%)' }}
+        className="fixed inset-0 z-0 bg-void"
       />
       <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 py-10">
         <Link to="/dashboard" className="text-sm text-white/40 hover:text-white/70">← Back</Link>
@@ -83,7 +82,7 @@ export default function EventsHome() {
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-medium px-5 py-2.5 text-sm transition disabled:opacity-50 flex items-center justify-center gap-1.5"
+              className="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-on-accent font-medium px-5 py-2.5 text-sm transition disabled:opacity-50 flex items-center justify-center gap-1.5"
             >
               <Plus className="w-4 h-4" /> {saving ? 'Creating...' : 'Create'}
             </button>

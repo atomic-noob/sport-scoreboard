@@ -4,7 +4,9 @@ import './index.css'
 import App from './App.jsx'
 import { initSyncEngine } from './lib/syncEngine'
 import { registerServiceWorker } from './lib/registerSW'
+import { applyStoredTheme } from './lib/theme'
 
+applyStoredTheme()
 initSyncEngine()
 registerServiceWorker()
 

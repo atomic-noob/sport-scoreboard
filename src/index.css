@@ -50,7 +50,7 @@ body {
 }
 
 
-.bg-void { background: radial-gradient(125% 125% at 50% 10%, #000000 40%, #072607 100%) fixed; }
+.bg-void { background: radial-gradient(125% 125% at 50% 10%, #000000 40%, var(--void-tint, #072607) 100%) fixed; }
 
 /* Public spectator pages: glass cards that match the landing page. */
 .watch-card {
@@ -78,9 +78,20 @@ body {
   --color-accent-soft: #d1fae5;
   --color-live-soft: #fde8e9;
 }
-:root[data-theme="light"] .bg-void { background: radial-gradient(125% 125% at 50% 10%, #ffffff 40%, #d6f0e2 100%) fixed; }
+:root[data-theme="light"] .bg-void { background: radial-gradient(125% 125% at 50% 10%, #ffffff 40%, var(--void-tint, #d6f0e2) 100%) fixed; }
 :root[data-theme="light"] .watch-card {
   border-color: rgb(11 31 23 / 0.1);
   background: #ffffff;
   box-shadow: 0 6px 24px rgb(11 31 23 / 0.07);
 }
+
+/* Light theme, part 2: the rest of the app. Green text steps darker so it stays readable on white. */
+:root[data-theme="light"] {
+  --color-emerald-200: #065f46;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #059669;
+  --color-warn-soft: #fdf1dc;
+  --color-panel-raised: #e3ece7;
+  --color-warn: #b45309;
+}
+:root[data-theme="light"] body { color-scheme: light; }

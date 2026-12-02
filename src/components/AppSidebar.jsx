@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { LayoutDashboard, Layers, Tv, X, Inbox, ShieldCheck, BadgeCheck, Megaphone } from 'lucide-react'
+import ThemeToggle from './ThemeToggle'
 import { isFeedbackAdmin } from '../lib/feedbackData'
 import SportIcon from './SportIcon'
 import { SPORT_LIST } from '../lib/sportConfig'
@@ -75,6 +76,10 @@ function SidebarBody({ onNavigate }) {
             <span className="truncate">Watch live</span>
             <span className="ml-auto text-[10px] text-ink-faint">opens new tab</span>
           </Link>
+          <div className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-ink-dim">
+            <ThemeToggle align="left" />
+            <span>Appearance</span>
+          </div>
         </div>
       </div>
     </nav>
@@ -92,7 +97,7 @@ export default function AppSidebar({ open, onClose }) {
       {/* Phones and tablets: slide-in drawer */}
       <div className={`lg:hidden fixed inset-0 z-40 ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open}>
         <div
-          className={`absolute inset-0 bg-black/60 transition-opacity ${open ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 bg-[#000000]/60 transition-opacity ${open ? 'opacity-100' : 'opacity-0'}`}
           onClick={onClose}
         />
         <aside
