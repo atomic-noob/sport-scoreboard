@@ -857,7 +857,7 @@ export default function VolleyballMatchSimulate() {
               </div>
             )}
             {setOver && (
-              <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#000000]/50 rounded-xl p-3">
+              <div className="absolute inset-0 z-10 flex items-center justify-center bg-scrim/50 rounded-xl p-3">
                 <div className="rounded-xl border border-accent bg-panel p-4 text-center max-w-xs">
                   <p className="text-sm font-medium text-ink mb-1">
                     Set {currentSet} is over: {scoreA} - {scoreB}
@@ -1062,7 +1062,7 @@ function LineupEditor({ teamA, teamB, rosterA, rosterB, orderA, orderB, liberoA,
 
 function Sheet({ title, onClose, children }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#000000]/50 p-3" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-scrim/50 p-3" onClick={onClose}>
       <div
         className="w-full max-w-md max-h-[85dvh] overflow-y-auto rounded-xl border border-line bg-panel p-4"
         onClick={(e) => e.stopPropagation()}

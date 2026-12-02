@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Palette, Sun, Moon, Check } from 'lucide-react'
-import { PRESETS, applyAppearance, readAppearance, saveAppearance } from '../lib/theme'
+import { COLORWAYS, PRESETS, applyAppearance, readAppearance, saveAppearance } from '../lib/theme'
 
 // Appearance menu: light or dark, plus an accent colour (presets or any custom colour).
 export default function ThemeToggle({ className = '', align = 'right' }) {
@@ -24,7 +24,7 @@ export default function ThemeToggle({ className = '', align = 'right' }) {
     setAp(next)
     saveAppearance(next)
   }
-  const isPreset = PRESETS.some((c) => c.hex === ap.accent)
+  const isPreset = ap.scheme || PRESETS.some((c) => c.hex === ap.accent)
 
   return (
     <div ref={box} className="relative shrink-0">
@@ -57,9 +57,9 @@ export default function ThemeToggle({ className = '', align = 'right' }) {
               <button
                 key={m}
                 type="button"
-                onClick={() => update({ mode: m })}
-                aria-pressed={ap.mode === m}
-                className={`flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition ${ap.mode === m ? 'border-accent bg-accent-soft text-accent' : 'border-line-strong text-ink-dim hover:text-ink'}`}
+                onClick={() => update({ mode: m, scheme: null })}
+                aria-pressed={!ap.scheme && ap.mode === m}
+                className={`flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition ${!ap.scheme && ap.mode === m ? 'border-accent bg-accent-soft text-accent' : 'border-line-strong text-ink-dim hover:text-ink'}`}
               >
                 <Icon className="w-4 h-4" /> {label}
               </button>
@@ -71,13 +71,13 @@ export default function ThemeToggle({ className = '', align = 'right' }) {
               <button
                 key={c.hex}
                 type="button"
-                onClick={() => update({ accent: c.hex })}
+                onClick={() => update({ accent: c.hex, scheme: null })}
                 aria-label={c.name}
                 title={c.name}
                 className="relative w-8 h-8 rounded-full border border-white/20 grid place-items-center transition hover:scale-110"
                 style={{ background: c.hex }}
               >
-                {ap.accent === c.hex && <Check className="w-4 h-4 text-[#ffffff] drop-shadow" />}
+                {!ap.scheme && ap.accent === c.hex && <Check className="w-4 h-4 text-[#ffffff] drop-shadow" />}
               </button>
             ))}
             <label
@@ -88,12 +88,29 @@ export default function ThemeToggle({ className = '', align = 'right' }) {
               <input
                 type="color"
                 value={ap.accent}
-                onChange={(e) => update({ accent: e.target.value.toLowerCase() })}
+                onChange={(e) => update({ accent: e.target.value.toLowerCase(), scheme: null })}
                 aria-label="Custom color"
                 className="absolute inset-0 opacity-0 cursor-pointer"
               />
               {!isPreset && <Check className="w-4 h-4 text-[#ffffff] drop-shadow pointer-events-none" />}
             </label>
+          </div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint mt-4 mb-2">Colorways</p>
+          <div className="space-y-2">
+            {COLORWAYS.map((c) => (
+              <button
+                key={c.key}
+                type="button"
+                onClick={() => update({ scheme: c.key })}
+                aria-pressed={ap.scheme === c.key}
+                className={`w-full flex items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm font-medium transition ${ap.scheme === c.key ? 'border-accent bg-accent-soft text-ink' : 'border-line-strong text-ink-dim hover:text-ink'}`}
+              >
+                <span className="flex -space-x-1.5">
+                  {c.swatch.map((h) => <i key={h} className="w-4 h-4 rounded-full border border-white/30" style={{ background: h }} />)}
+                </span>
+                {c.name}
+              </button>
+            ))}
           </div>
           <p className="mt-3 text-[11px] text-ink-faint">Saved on this device.</p>
         </div>

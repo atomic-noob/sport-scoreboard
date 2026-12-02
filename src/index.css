@@ -30,6 +30,9 @@
   --color-live-soft: #2E1417;
   --color-on-live: #2E0A0C;
 
+  /* Dim layer behind popups; tinted per theme */
+  --color-scrim: #000000;
+
   /* Warning -- foul-limit warnings, cautions */
   --color-warn: #F0A83D;
   --color-warn-soft: #2E230F;
@@ -50,7 +53,7 @@ body {
 }
 
 
-.bg-void { background: radial-gradient(125% 125% at 50% 10%, #000000 40%, var(--void-tint, #072607) 100%) fixed; }
+.bg-void { background: radial-gradient(125% 125% at 50% 10%, var(--void-base, #000000) 40%, var(--void-tint, #072607) 100%) fixed; }
 
 /* Public spectator pages: glass cards that match the landing page. */
 .watch-card {
@@ -63,6 +66,7 @@ body {
 /* Light theme for the spectator pages. Tailwind's white/black utilities read these
    variables, so flipping them turns every "text-white/55" style into dark ink. */
 :root[data-theme="light"] {
+  --color-scrim: #0b1f17;
   --color-white: #0b1f17;
   --color-black: #f6faf7;
   --color-page: #f4f7f5;

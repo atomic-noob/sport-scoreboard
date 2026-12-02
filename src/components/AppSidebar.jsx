@@ -97,7 +97,7 @@ export default function AppSidebar({ open, onClose }) {
       {/* Phones and tablets: slide-in drawer */}
       <div className={`lg:hidden fixed inset-0 z-40 ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open}>
         <div
-          className={`absolute inset-0 bg-[#000000]/60 transition-opacity ${open ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 bg-scrim/60 transition-opacity ${open ? 'opacity-100' : 'opacity-0'}`}
           onClick={onClose}
         />
         <aside

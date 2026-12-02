@@ -10,9 +10,8 @@ import { useRef, useState } from 'react'
 import { Download, Share2 } from 'lucide-react'
 import { toPng } from 'html-to-image'
 
-const BOARD_BG = 'radial-gradient(125% 125% at 50% 10%, #000000 40%, #072607 100%)'
 const WORDS = { basketball: 'Hoops', basketball3x3: 'Three', volleyball: 'Spikes', badminton: 'Smash', pickleball: 'Dink', tennis: 'Ace', tabletennis: 'Spin' }
-const outline = { WebkitTextStroke: '1.5px rgba(52,211,153,0.35)', color: 'transparent' }
+const outline = { WebkitTextStroke: '1.5px color-mix(in srgb, var(--color-accent) 35%, transparent)', color: 'transparent' }
 
 function ManOutline({ className = '' }) {
   // Head and shoulders, drawn as lines only so it matches the outlined hero word.
@@ -82,6 +81,7 @@ export default function WinnerBoard({
   onDone,
 }) {
   const cardRef = useRef(null)
+  const boardRef = useRef(null)
   const [imgBusy, setImgBusy] = useState(false)
   const [imgError, setImgError] = useState('')
   const mvp = [...playersA, ...playersB].find((p) => p.id === mvpId) ?? null
@@ -91,8 +91,8 @@ export default function WinnerBoard({
     const dataUrl = await toPng(cardRef.current, {
       pixelRatio: 2,
       cacheBust: true,
-      backgroundColor: '#000000',
-      style: { background: BOARD_BG },
+      backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--color-page').trim() || '#050a05',
+      style: { background: getComputedStyle(boardRef.current).backgroundImage },
       filter: (node) => !(node.dataset && node.dataset.noCapture),
     })
     return (await fetch(dataUrl)).blob()
@@ -174,10 +174,7 @@ export default function WinnerBoard({
   }
 
   return (
-    <div
-      className="relative overflow-hidden min-h-[calc(100vh-4rem)]"
-      style={{ background: 'radial-gradient(125% 125% at 50% 10%, #000000 40%, #072607 100%)' }}
-    >
+    <div ref={boardRef} className="relative overflow-hidden min-h-[calc(100vh-4rem)] bg-void">
       <div className="relative max-w-xl mx-auto px-4 sm:px-6 pb-8 text-center">
         <div ref={cardRef} className="relative overflow-hidden px-1 pt-8 pb-6" style={{ background: 'transparent' }}>
         <div

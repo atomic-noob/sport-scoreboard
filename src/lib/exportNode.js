@@ -9,7 +9,8 @@ export function fileSlug(text, fallback = 'sylve') {
 }
 
 /** Turns an element into a PNG and downloads it. */
-export async function saveNodeAsImage(node, filename, background = '#050a05') {
+export async function saveNodeAsImage(node, filename, background) {
+  background = background || getComputedStyle(document.documentElement).getPropertyValue('--color-page').trim() || '#050a05'
   const dataUrl = await toPng(node, { pixelRatio: 2, cacheBust: true, backgroundColor: background, filter: keep })
   const a = document.createElement('a')
   a.href = dataUrl

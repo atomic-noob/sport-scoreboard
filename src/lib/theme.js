@@ -4,6 +4,25 @@ const KEY = 'sylve-appearance'
 const OLD_KEY = 'sylve-theme'
 export const DEFAULT_ACCENT = '#10b981'
 
+// Ready-made colorways: a full set of colours, not just an accent.
+export const COLORWAYS = [
+  {
+    key: 'bottle-bone',
+    name: 'Bottle green and bone',
+    swatch: ['#006a4e', '#e3dac9', '#e34234'],
+    vars: {
+      '--color-page': '#004d39', '--color-panel': '#005a43', '--color-panel-alt': '#0a6a50', '--color-panel-raised': '#0f7459',
+      '--color-line': '#1f7e63', '--color-line-strong': '#3a977c',
+      '--color-ink': '#f3eee0', '--color-ink-dim': '#cbd9cd', '--color-ink-faint': '#9fbfb0',
+      '--color-accent': '#e3dac9', '--color-accent-strong': '#d3c8b0', '--color-accent-soft': '#1a7a60', '--color-on-accent': '#10241b',
+      '--color-live': '#ff6a58', '--color-live-soft': '#6b2a22', '--color-on-live': '#ffffff',
+      '--color-emerald-200': '#f3ecde', '--color-emerald-300': '#ece3d2', '--color-emerald-400': '#efe7d8', '--color-emerald-500': '#e3dac9',
+      '--color-emerald-600': '#d3c8b0', '--color-emerald-700': '#0b6a4f', '--color-emerald-800': '#005a43', '--color-emerald-900': '#003d2e',
+      '--color-scrim': '#00241a', '--void-base': '#006a4e', '--void-tint': '#003a2b',
+    },
+  },
+]
+
 export const PRESETS = [
   { name: 'Emerald', hex: '#10b981' },
   { name: 'Yellow', hex: '#eab308' },
@@ -19,12 +38,12 @@ const isHex = (v) => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v)
 export function readAppearance() {
   try {
     const j = JSON.parse(localStorage.getItem(KEY))
-    if (j) return { mode: j.mode === 'light' ? 'light' : 'dark', accent: isHex(j.accent) ? j.accent.toLowerCase() : DEFAULT_ACCENT }
+    if (j) return { mode: j.mode === 'light' ? 'light' : 'dark', accent: isHex(j.accent) ? j.accent.toLowerCase() : DEFAULT_ACCENT, scheme: COLORWAYS.some((c) => c.key === j.scheme) ? j.scheme : null }
   } catch { /* ignore */ }
   try {
-    if (localStorage.getItem(OLD_KEY) === 'light') return { mode: 'light', accent: DEFAULT_ACCENT }
+    if (localStorage.getItem(OLD_KEY) === 'light') return { mode: 'light', accent: DEFAULT_ACCENT, scheme: null }
   } catch { /* ignore */ }
-  return { mode: 'dark', accent: DEFAULT_ACCENT }
+  return { mode: 'dark', accent: DEFAULT_ACCENT, scheme: null }
 }
 
 function hexToHsl(hex) {
@@ -66,15 +85,18 @@ const VARS = [
   '--color-emerald-700', '--color-emerald-800', '--color-emerald-900',
   '--color-accent', '--color-accent-strong', '--color-accent-soft', '--color-on-accent', '--void-tint',
   '--color-page', '--color-panel', '--color-panel-alt', '--color-line', '--color-line-strong',
+  '--color-panel-raised', '--color-ink', '--color-ink-dim', '--color-ink-faint', '--color-live', '--color-live-soft', '--color-on-live', '--void-base', '--color-scrim',
 ]
 
-export function applyAppearance({ mode, accent }) {
+export function applyAppearance({ mode, accent, scheme }) {
   const root = document.documentElement
-  const light = mode === 'light'
+  const cw = COLORWAYS.find((c) => c.key === scheme)
+  const light = !cw && mode === 'light'
   if (light) root.setAttribute('data-theme', 'light')
   else root.removeAttribute('data-theme')
 
   VARS.forEach((v) => root.style.removeProperty(v))
+  if (cw) { Object.entries(cw.vars).forEach(([k, v]) => root.style.setProperty(k, v)); return }
   if (!isHex(accent) || accent.toLowerCase() === DEFAULT_ACCENT) return // stylesheet defaults = original emerald look
 
   const [h, s0] = hexToHsl(accent)
@@ -93,6 +115,7 @@ export function applyAppearance({ mode, accent }) {
   set('--color-accent-soft', light ? hsl(h, s, 92) : hsl(h, Math.min(s, 60), 11))
   set('--color-on-accent', luminance(h, s, accentL) > 0.3 ? hsl(h, 60, 6) : '#ffffff')
   set('--void-tint', light ? hsl(h, 55, 90) : hsl(h, 65, 9))
+  set('--color-scrim', hsl(h, 55, light ? 8 : 3))
   // Surfaces and lines pick up a hint of the chosen colour too.
   if (light) {
     set('--color-page', hsl(h, 25, 96)); set('--color-panel-alt', hsl(h, 25, 94))

@@ -439,7 +439,7 @@ function DeviceFrame({ k }) {
   if (k === 'laptop') {
     return (
       <div className="w-[min(78vw,560px)]">
-        <div className="rounded-t-2xl border-[7px] border-b-0 border-white/15 bg-[#050a05] overflow-hidden">
+        <div className="rounded-t-2xl border-[7px] border-b-0 border-white/15 bg-page overflow-hidden">
           <img src="/landing/laptop.webp" alt="Tournament page with schedule and standings on a laptop" loading="lazy" draggable="false" className="block w-full aspect-[16/10] object-cover object-top" />
         </div>
         <div className="h-3 w-[104%] -ml-[2%] rounded-b-2xl bg-gradient-to-b from-white/25 to-white/10" />
@@ -448,13 +448,13 @@ function DeviceFrame({ k }) {
   }
   if (k === 'tablet') {
     return (
-      <div className="w-[min(60vw,300px)] rounded-[1.6rem] border-[9px] border-white/15 bg-[#050a05] overflow-hidden">
+      <div className="w-[min(60vw,300px)] rounded-[1.6rem] border-[9px] border-white/15 bg-page overflow-hidden">
         <img src="/landing/tablet.webp" alt="Live pickleball score and court on a tablet" loading="lazy" draggable="false" className="block w-full aspect-[820/1000] object-cover object-top" />
       </div>
     )
   }
   return (
-    <div className="w-[min(44vw,210px)] rounded-[2.2rem] border-[7px] border-white/15 bg-[#050a05] overflow-hidden">
+    <div className="w-[min(44vw,210px)] rounded-[2.2rem] border-[7px] border-white/15 bg-page overflow-hidden">
       <img src="/landing/winner.webp" alt="Winner board with the MVP and quarter scores on a phone" loading="lazy" draggable="false" className="block w-full aspect-[390/844] object-cover object-top" />
     </div>
   )

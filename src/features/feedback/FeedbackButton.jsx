@@ -63,7 +63,7 @@ export default function FeedbackButton() {
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
-          <div className="absolute inset-0 bg-[#000000]/70" onClick={close} />
+          <div className="absolute inset-0 bg-scrim/70" onClick={close} />
           <div className="relative w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-line-strong bg-panel p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
             <button type="button" onClick={close} className="absolute top-3 right-3 p-2 rounded-lg text-ink-dim hover:text-ink hover:bg-panel-alt" aria-label="Close">
               <X className="w-4 h-4" />
