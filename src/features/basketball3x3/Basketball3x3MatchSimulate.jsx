@@ -520,7 +520,7 @@ export default function Basketball3x3MatchSimulate() {
           <button
             onClick={toggleClock}
             disabled={ended || needsOT || inOT}
-            className={`col-span-2 rounded-lg py-2.5 font-medium transition disabled:opacity-40 ${running ? 'bg-live text-[#ffffff]' : 'bg-accent text-on-accent hover:bg-accent-strong'}`}
+            className={`col-span-2 rounded-lg py-2.5 font-medium transition disabled:opacity-40 ${running ? 'bg-live text-on-live' : 'bg-accent text-on-accent hover:bg-accent-strong'}`}
           >
             {running ? 'Stop clock' : 'Start clock'}
           </button>

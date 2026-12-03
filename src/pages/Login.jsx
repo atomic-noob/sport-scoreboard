@@ -218,7 +218,7 @@ export default function Login() {
                 </button>
               </p>
 
-              <p className="text-[11px] text-white/35 text-center mt-4">
+              <p className="text-[11px] text-white/60 text-center mt-4">
                 By continuing you agree to our{' '}
                 <Link to="/terms" className="underline hover:text-white/70">Terms</Link> and{' '}
                 <Link to="/privacy" className="underline hover:text-white/70">Privacy &amp; Cookies</Link>.

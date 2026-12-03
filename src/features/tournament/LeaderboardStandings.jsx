@@ -24,7 +24,7 @@ export default function LeaderboardStandings({ standings, kind, labels }) {
                   ? 'border-accent/40 bg-panel'
                   : 'border-line bg-panel'
             }`}
-            style={rank === 1 ? { boxShadow: '0 0 28px rgba(52,211,153,0.15)' } : undefined}
+            style={rank === 1 ? { boxShadow: '0 0 28px color-mix(in srgb, var(--color-accent) 15%, transparent)' } : undefined}
           >
             <div className="flex items-center gap-3">
               <span

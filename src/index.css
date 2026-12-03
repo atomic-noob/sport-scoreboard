@@ -99,3 +99,40 @@ body {
   --color-warn: #b45309;
 }
 :root[data-theme="light"] body { color-scheme: light; }
+
+/* Light theme: bright 300/400 text colours step darker so they stay readable on white. */
+:root[data-theme="light"] {
+  --color-sky-300: #075985;
+  --color-sky-400: #0369a1;
+  --color-violet-300: #5b21b6;
+  --color-violet-400: #6d28d9;
+  --color-blue-300: #1e40af;
+  --color-blue-400: #1d4ed8;
+  --color-amber-300: #92400e;
+  --color-amber-400: #b45309;
+  --color-red-300: #991b1b;
+  --color-red-400: #b91c1c;
+  --color-rose-300: #9f1239;
+  --color-rose-400: #be123c;
+  --color-orange-300: #9a3412;
+  --color-orange-400: #c2410c;
+  --color-yellow-300: #854d0e;
+  --color-yellow-400: #a16207;
+  --color-purple-300: #6b21a8;
+  --color-purple-400: #7e22ce;
+  --color-pink-300: #9d174d;
+  --color-pink-400: #be185d;
+  --color-indigo-300: #3730a3;
+  --color-indigo-400: #4338ca;
+  --color-teal-300: #115e59;
+  --color-teal-400: #0f766e;
+  --color-cyan-300: #155e75;
+  --color-cyan-400: #0e7490;
+  --color-lime-300: #3f6212;
+  --color-lime-400: #4d7c0f;
+  --color-emerald-500: #047857;
+  --color-emerald-600: #065f46;
+  --color-accent: #047857;
+  --color-accent-strong: #065f46;
+  --color-on-accent: #ffffff;
+}

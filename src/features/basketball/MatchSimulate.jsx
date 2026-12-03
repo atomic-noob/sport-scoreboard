@@ -1023,7 +1023,7 @@ function BasketballCourt({ portrait, lineupA, lineupB, playerStats, foulLimit, s
             {p.name}
           </span>
           {fouledOut ? (
-            <span className="absolute top-0 right-0 bg-live text-[#ffffff] rounded-bl" style={{ fontSize: 8, padding: '1px 3px' }}>
+            <span className="absolute top-0 right-0 bg-live text-on-live rounded-bl" style={{ fontSize: 8, padding: '1px 3px' }}>
               OUT
             </span>
           ) : (
