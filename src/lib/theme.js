@@ -16,7 +16,7 @@ export const COLORWAYS = [
       '--color-line': '#1f7e63', '--color-line-strong': '#3a977c',
       '--color-ink': '#f3eee0', '--color-ink-dim': '#cbd9cd', '--color-ink-faint': '#b6d2c5',
       '--color-accent': '#e3dac9', '--color-accent-strong': '#d3c8b0', '--color-accent-soft': '#0e6b52', '--color-on-accent': '#10241b',
-      '--color-live': '#ff6a58', '--color-live-soft': '#6b2a22', '--color-on-live': '#2e0a0c',
+      '--color-live': '#ff8f80', '--color-live-soft': '#6b2a22', '--color-on-live': '#2e0a0c',
       '--color-emerald-200': '#f3ecde', '--color-emerald-300': '#ece3d2', '--color-emerald-400': '#efe7d8', '--color-emerald-500': '#e3dac9',
       '--color-emerald-600': '#d3c8b0', '--color-emerald-700': '#0b6a4f', '--color-emerald-800': '#005a43', '--color-emerald-900': '#003d2e',
       '--color-scrim': '#00241a', '--void-base': '#005a42', '--void-tint': '#003a2b',

@@ -166,7 +166,7 @@ button:disabled[class*="bg-emerald-600"] {
 }
 
 /* Disabled buttons stay legible (labels were fading into the background on coloured themes). */
-button:disabled { opacity: 0.62; }
+button:disabled { opacity: 0.72; }
 button:disabled[class*="bg-accent"],
 button:disabled[class*="bg-emerald-500"],
 button:disabled[class*="bg-emerald-600"] { opacity: 1; }
