@@ -115,6 +115,7 @@ function luminance(h, s, l) {
 
 const STOPS = { 200: 86, 300: 76, 400: 62, 500: 48, 600: 38, 700: 30, 800: 24, 900: 19 }
 const VARS = [
+  '--color-white', '--color-black',
   '--color-emerald-200', '--color-emerald-300', '--color-emerald-400', '--color-emerald-500', '--color-emerald-600',
   '--color-emerald-700', '--color-emerald-800', '--color-emerald-900',
   '--color-accent', '--color-accent-strong', '--color-accent-soft', '--color-on-accent', '--void-tint',
