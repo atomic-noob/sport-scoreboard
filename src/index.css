@@ -136,3 +136,37 @@ body {
   --color-accent-strong: #065f46;
   --color-on-accent: #ffffff;
 }
+
+/* Disabled primary buttons: a plain muted button with readable text in every theme
+   (instead of dark text on a faded accent, which vanishes on dark colorways). */
+button:disabled[class*="bg-accent"],
+button:disabled[class*="bg-emerald-500"],
+button:disabled[class*="bg-emerald-600"] {
+  background: var(--color-panel-raised);
+  color: var(--color-ink-dim);
+  border: 1px solid var(--color-line-strong);
+  opacity: 1;
+}
+
+/* Secondary text never drops below readable: opacity steps are floored so dim text stays legible in every theme. */
+.text-white\/25 { color: color-mix(in srgb, var(--color-white) 60%, transparent); }
+.text-white\/30 { color: color-mix(in srgb, var(--color-white) 60%, transparent); }
+.text-white\/35 { color: color-mix(in srgb, var(--color-white) 62%, transparent); }
+.text-white\/40 { color: color-mix(in srgb, var(--color-white) 64%, transparent); }
+.text-white\/45 { color: color-mix(in srgb, var(--color-white) 68%, transparent); }
+.text-white\/50 { color: color-mix(in srgb, var(--color-white) 70%, transparent); }
+.text-white\/55 { color: color-mix(in srgb, var(--color-white) 72%, transparent); }
+.text-white\/60 { color: color-mix(in srgb, var(--color-white) 74%, transparent); }
+.text-white\/65 { color: color-mix(in srgb, var(--color-white) 78%, transparent); }
+.text-white\/70 { color: color-mix(in srgb, var(--color-white) 80%, transparent); }
+:root[data-theme="light"] {
+  --color-ink-dim: #3f5148;
+  --color-ink-faint: #55665c;
+  --color-live: #c81e2e;
+}
+
+/* Disabled buttons stay legible (labels were fading into the background on coloured themes). */
+button:disabled { opacity: 0.62; }
+button:disabled[class*="bg-accent"],
+button:disabled[class*="bg-emerald-500"],
+button:disabled[class*="bg-emerald-600"] { opacity: 1; }
