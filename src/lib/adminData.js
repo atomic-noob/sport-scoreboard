@@ -158,7 +158,11 @@ export async function updateTournament(id, updates) {
  */
 export function isTournamentLocked(tournament) {
   if (!tournament?.startDate) return false
-  return new Date(tournament.startDate) <= new Date()
+  // A date-only value ('2026-12-09') means the start of that day in the
+  // organizer's own timezone, not UTC midnight.
+  const raw = String(tournament.startDate)
+  const start = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? new Date(`${raw}T00:00:00`) : new Date(raw)
+  return start <= new Date()
 }
 
 // ---------- Teams ----------

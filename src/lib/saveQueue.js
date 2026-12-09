@@ -39,8 +39,10 @@ function write(list) {
 
 /** Put (or replace) a job. Same key = same thing, so the newest copy wins. */
 function enqueue(job) {
+  const previous = read().find((j) => j.key === job.key)
   const list = read().filter((j) => j.key !== job.key)
-  list.push({ ...job, createdAt: Date.now(), attempts: 0 })
+  // Keep the original place in line so a re-saved set can't jump behind 'complete'.
+  list.push({ ...job, createdAt: previous?.createdAt ?? Date.now(), attempts: 0 })
   write(list)
 }
 
@@ -81,14 +83,18 @@ export async function flushSaveQueue() {
   flushing = true
   try {
     const list = read().sort((x, y) => x.createdAt - y.createdAt)
+    // A failing job holds back only the later jobs of the SAME match (order
+    // matters there). Other matches keep flowing.
+    const blocked = new Set()
     for (const job of list) {
+      if (blocked.has(job.matchId)) continue
       try {
         await run(job)
         write(read().filter((j) => j.key !== job.key || j.createdAt !== job.createdAt))
       } catch (err) {
         console.warn('Saved result still waiting, will retry:', err?.message ?? err)
         write(read().map((j) => (j.key === job.key ? { ...j, attempts: (j.attempts ?? 0) + 1 } : j)))
-        break
+        blocked.add(job.matchId)
       }
     }
   } finally {

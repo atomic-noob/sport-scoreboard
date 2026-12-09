@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { getSportConfig } from '../../lib/sportConfig'
 import { getTournament, getTeamsForTournament } from '../../lib/adminData'
-import { setFormatConfig, generateRoundRobinSchedule } from '../../lib/matchesData'
+import { setFormatConfig, generateRoundRobinSchedule, getMatchesForTournament } from '../../lib/matchesData'
 
 const DEFAULT_CONFIG = {
   roundRobinGamesPerMatchup: 1,
@@ -69,10 +70,33 @@ export default function TournamentFormat() {
   }
 
   async function handleSaveAndGenerate() {
-    setSaving(true)
     setError('')
     setSuccess('')
+    const games = Number(config.roundRobinGamesPerMatchup)
+    const advancing = Number(config.eliminationTeamsAdvancing)
+    if (!Number.isInteger(games) || games < 1) {
+      setError('Games per matchup must be a whole number of at least 1.')
+      return
+    }
+    if (!Number.isInteger(advancing) || advancing < 2 || advancing > teams.length) {
+      setError(`Teams advancing must be a whole number from 2 to ${teams.length}.`)
+      return
+    }
+    setSaving(true)
     try {
+      const existing = await getMatchesForTournament(tournamentId)
+      const hasResults = existing.some(
+        (m) => m.phase === 'round_robin' && (m.status === 'completed' || m.status === 'forfeit')
+      )
+      if (
+        hasResults &&
+        !window.confirm(
+          'Generating a new schedule deletes the current round-robin matches, including scores already entered. Continue?'
+        )
+      ) {
+        setSaving(false)
+        return
+      }
       const finalOrder =
         config.seedingMethod === 'random' ? shuffle(seedOrder) : seedOrder
 
@@ -113,10 +137,11 @@ export default function TournamentFormat() {
   }
 
   const notEnoughTeams = teams.length < 2
+  const sport = getSportConfig(tournament.sport).key
 
   return (
     <div className="max-w-lg md:max-w-2xl lg:max-w-3xl mx-auto px-4 sm:px-6 py-10">
-      <Link to={`/basketball/${tournamentId}`} className="text-sm text-ink-faint hover:text-ink-dim">
+      <Link to={`/${sport}/${tournamentId}`} className="text-sm text-ink-faint hover:text-ink-dim">
         ← Back to teams
       </Link>
       <h1 className="text-2xl font-display font-bold tracking-wide text-ink mt-1 mb-1">Tournament Format</h1>
@@ -254,7 +279,7 @@ export default function TournamentFormat() {
         </button>
 
         <Link
-          to={`/basketball/${tournamentId}/schedule`}
+          to={`/${sport}/${tournamentId}/schedule`}
           className="block text-center text-sm text-ink-dim hover:text-accent"
         >
           View schedule & standings →

@@ -271,15 +271,15 @@ export default function MatchSimulate() {
     ])
   }
 
-  function applyStatDelta(playerId, statKey, delta, quarterKey) {
+  function applyStatDelta(playerId, statKey, delta, quarterKey, forQuarter = quarter) {
     setPlayerStats((prev) => {
       const p = prev[playerId] ?? emptyStats()
       const updated = { ...p, [statKey]: p[statKey] + delta }
       if (quarterKey === 'byQuarter') {
-        updated.byQuarter = { ...p.byQuarter, [quarter]: (p.byQuarter[quarter] ?? 0) + delta }
+        updated.byQuarter = { ...p.byQuarter, [forQuarter]: (p.byQuarter[forQuarter] ?? 0) + delta }
       }
       if (quarterKey === 'foulsByQuarter') {
-        updated.foulsByQuarter = { ...p.foulsByQuarter, [quarter]: (p.foulsByQuarter[quarter] ?? 0) + delta }
+        updated.foulsByQuarter = { ...p.foulsByQuarter, [forQuarter]: (p.foulsByQuarter[forQuarter] ?? 0) + delta }
       }
       return { ...prev, [playerId]: updated }
     })
@@ -352,7 +352,7 @@ export default function MatchSimulate() {
   // it -- marks it reversed and adds a new CORRECTION entry, so the log
   // always shows exactly what happened, including the mistake and the fix.
   function undoLastAction() {
-    const lastIndex = [...actionLog].reverse().find((a) => !a.reversed)
+    const lastIndex = [...actionLog].reverse().find((a) => !a.reversed && a.type !== 'CORRECTION')
     if (!lastIndex) return
     const original = lastIndex
 
@@ -380,7 +380,7 @@ export default function MatchSimulate() {
       const quarterKeyFor = { FOUL: 'foulsByQuarter' }
       const statKey = statKeyFor[original.type]
       if (statKey) {
-        applyStatDelta(original.playerId, statKey, -original.amount, quarterKeyFor[original.type] ?? null)
+        applyStatDelta(original.playerId, statKey, -original.amount, quarterKeyFor[original.type] ?? null, original.quarter)
       }
     }
 

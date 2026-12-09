@@ -186,7 +186,7 @@ export function computeStandings(teams, matches) {
   )
 
   const roundRobinCompleted = matches.filter(
-    (m) => m.phase === 'round_robin' && m.status === 'completed'
+    (m) => m.phase === 'round_robin' && (m.status === 'completed' || m.status === 'forfeit')
   )
 
   for (const m of roundRobinCompleted) {
@@ -274,8 +274,12 @@ export async function generateEliminationBracket(tournamentId, orderedTeamIds, t
     field = field.slice(0, field.length - 2)
   }
 
-  const bracketSize = nextPowerOfTwoAtLeast(field.length + (playInMatch ? 1 : 0))
-  const byeCount = bracketSize - field.length - (playInMatch ? 1 : 0)
+  // Round-1 rows (byes + pairs + the play-in winner's slot) must be a power
+  // of two. Teams = byes + 2*pairs + 2*playIn, so pairs + playIn = total - rows.
+  const total = field.length + (playInMatch ? 2 : 0)
+  const roundOneRows = total <= 1 ? 1 : nextPowerOfTwoAtLeast(total) / 2
+  const pairsCount = total - roundOneRows - (playInMatch ? 1 : 0)
+  const byeCount = Math.max(0, roundOneRows - pairsCount - (playInMatch ? 1 : 0))
 
   // Top `byeCount` seeds get a bye (auto-advance, no round-1 opponent).
   const byeTeams = field.slice(0, byeCount)
@@ -434,15 +438,18 @@ export async function generateManualEliminationBracket(tournamentId, { byeTeamId
  * no further round is created.
  */
 async function advanceWinner(tournamentId, fromMatch, winnerTeamId) {
-  const { count, error: countError } = await supabase
+  // Later-round rows are created lazily, so count round 1 (always complete)
+  // and derive how many matches this round should have.
+  const { count: roundOneCount, error: countError } = await supabase
     .from('matches')
     .select('id', { count: 'exact', head: true })
     .eq('tournament_id', tournamentId)
     .eq('phase', 'elimination')
-    .eq('round', fromMatch.round)
+    .eq('round', 1)
 
   if (countError) throw countError
-  if (count <= 1) return { champion: winnerTeamId } // last round -- tournament is decided
+  const expectedInRound = Math.max(1, Math.floor((roundOneCount ?? 1) / 2 ** (fromMatch.round - 1)))
+  if (expectedInRound <= 1) return { champion: winnerTeamId } // last round -- tournament is decided
 
   const nextRound = fromMatch.round + 1
   const nextPosition = Math.floor(fromMatch.bracketPosition / 2)
@@ -572,9 +579,13 @@ export async function completeMatch(matchId, teamAScore, teamBScore, options = {
     .eq('id', matchId)
   if (error) throw error
 
+  // The result (score, winner, bracket) is saved first. A stats failure is
+  // reported at the end so the queue retries; a retry replaces the stats.
+  let statsFailure = null
   if (playerStats.length > 0) {
     // A repeated call replaces the stats instead of adding them twice.
-    await supabase.from('match_player_stats').delete().eq('match_id', matchId)
+    const { error: clearStatsError } = await supabase.from('match_player_stats').delete().eq('match_id', matchId)
+    if (clearStatsError) statsFailure = clearStatsError
     const rows = playerStats.map((p) => ({
       match_id: matchId,
       player_id: p.playerId,
@@ -590,11 +601,9 @@ export async function completeMatch(matchId, teamAScore, teamBScore, options = {
       fg_made: p.fgMade ?? 0,
       fg_attempted: p.fgAttempted ?? 0,
     }))
-    const { error: statsError } = await supabase.from('match_player_stats').insert(rows)
-    if (statsError) {
-      // Don't fail the whole match completion over stats -- the result
-      // itself (score, winner, bracket advancement) matters more.
-      console.warn('Could not save player stats for this match:', statsError.message)
+    if (!statsFailure) {
+      const { error: statsError } = await supabase.from('match_player_stats').insert(rows)
+      if (statsError) statsFailure = statsError
     }
   }
 
@@ -605,6 +614,8 @@ export async function completeMatch(matchId, teamAScore, teamBScore, options = {
   } else if (match.phase === 'elimination') {
     await advanceWinner(match.tournamentId, updated, winnerTeamId)
   }
+
+  if (statsFailure) throw statsFailure
 
   return updated
 }
@@ -635,6 +646,8 @@ export async function forfeitMatch(matchId, forfeitingTeamId) {
   } else if (match.phase === 'elimination') {
     await advanceWinner(match.tournamentId, updated, winnerTeamId)
   }
+
+  if (statsFailure) throw statsFailure
 
   return updated
 }
@@ -677,7 +690,7 @@ export async function saveActionLog(matchId, actionLog) {
   const { error } = await supabase
     .from('match_action_log')
     .upsert({ match_id: matchId, log: actionLog })
-  if (error) console.warn('Could not save permanent action log:', error.message)
+  if (error) throw error
 }
 
 /** Fetches the permanent action log for a completed match, if one was saved. */

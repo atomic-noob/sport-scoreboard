@@ -47,11 +47,12 @@ export default function ManualBracketBuilder() {
     const total = selectedTeamIds.length
     if (total < 2) return
 
+    // Round-1 rows (byes + pairs + the play-in winner's slot) must be a power
+    // of two. Teams = byes + 2*pairs + 2*playIn, so pairs+playIn = total - rows.
     const playInNeeded = total % 2 !== 0
-    const remainingAfterPlayIn = playInNeeded ? total - 2 : total
-    const bracketSize = nextPowerOfTwoAtLeast(remainingAfterPlayIn + (playInNeeded ? 1 : 0))
-    const byeCount = bracketSize - remainingAfterPlayIn - (playInNeeded ? 1 : 0)
-    const pairsCount = (remainingAfterPlayIn - byeCount) / 2
+    const roundOneRows = nextPowerOfTwoAtLeast(total) / 2
+    const pairsCount = total - roundOneRows - (playInNeeded ? 1 : 0)
+    const byeCount = roundOneRows - pairsCount - (playInNeeded ? 1 : 0)
 
     setPlayInSlots(playInNeeded ? [null, null] : [])
     setByeSlots(Array(byeCount).fill(null))
