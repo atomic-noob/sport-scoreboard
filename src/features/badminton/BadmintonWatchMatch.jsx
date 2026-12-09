@@ -77,7 +77,7 @@ export default function BadmintonWatchMatch() {
   useEffect(() => {
     refresh()
     const interval = setInterval(() => {
-      if (statusRef.current === null || statusRef.current === 'live') refresh()
+      if (statusRef.current !== 'completed' && statusRef.current !== 'forfeit') refresh()
     }, 8000)
     return () => clearInterval(interval)
     // eslint-disable-next-line react-hooks/exhaustive-deps

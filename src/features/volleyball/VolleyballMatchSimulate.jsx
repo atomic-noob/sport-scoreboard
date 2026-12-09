@@ -491,14 +491,17 @@ export default function VolleyballMatchSimulate() {
       startA, startB,
     }
     const winnerTeamId = winner === 'A' ? teamA?.id : teamB?.id
-    setSetHistory((prev) => [...prev, { setNumber: currentSet, scoreA, scoreB, winner }])
+    // Replace, not append: a reload before the save finished can bring this set back.
+    setSetHistory((prev) => [...prev.filter((h) => h.setNumber !== currentSet), { setNumber: currentSet, scoreA, scoreB, winner }])
 
     await saveSetSafe(matchId, currentSet, scoreA, scoreB, winnerTeamId) // keeps the result and retries by itself if the connection is down
 
     // Number this set's events after everything already confirmed, then save.
-    const base = matchEvents.length
+    // Events of this same set (left from an interrupted confirm) are replaced.
+    const earlierEvents = matchEvents.filter((e) => e.setNumber !== currentSet)
+    const base = earlierEvents.length
     const numbered = setEvents.map((e, i) => ({ ...e, seq: base + i }))
-    setMatchEvents((prev) => [...prev, ...numbered])
+    setMatchEvents([...earlierEvents, ...numbered])
     await saveEvents([...unsavedEvents, ...numbered])
 
     const newSetsWonA = winner === 'A' ? setsWonA + 1 : setsWonA
