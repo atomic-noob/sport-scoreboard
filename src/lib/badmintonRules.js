@@ -12,8 +12,10 @@
  *   does not swap.
  */
 
+// 21 -> 30, 15 -> 21, 11 -> 15 (the usual badminton caps).
 export function gameCap(target) {
-  return Number(target) + 9
+  const t = Number(target)
+  return t + (t >= 21 ? 9 : t >= 15 ? 6 : 4)
 }
 
 export function isGameOver(scoreA, scoreB, target) {

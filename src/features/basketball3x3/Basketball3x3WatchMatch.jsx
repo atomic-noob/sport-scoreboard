@@ -31,7 +31,15 @@ export default function Basketball3x3WatchMatch() {
   const [now, setNow] = useState(Date.now())
   const statusRef = useRef(null)
 
+  const lastStateKey = useRef('')
+
   function receive(state) {
+    // A failed fetch must not wipe a good snapshot, and polling the same
+    // snapshot again must not restart the clock from its older value.
+    if (!state) return
+    const key = JSON.stringify(state)
+    if (key === lastStateKey.current) return
+    lastStateKey.current = key
     setLiveState(state)
     setReceivedAt(Date.now())
   }

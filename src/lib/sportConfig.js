@@ -1,4 +1,5 @@
 // Per-sport differences for the shared tournament screens.
+import { gameCap as badmintonGameCap } from './badmintonRules'
 
 export const SPORTS = {
   basketball: {
@@ -107,7 +108,7 @@ export const SPORTS = {
     // (same set-based storage as volleyball: the match_sets table).
     standingLabels: { for: 'GW', against: 'GL' },
     // Rally point scoring (BWF Laws of Badminton): every rally scores, a game
-    // goes to `pointsPerGame` and must be won by 2, capped at pointsPerGame + 9
+    // goes to `pointsPerGame` and must be won by 2, capped at 30 for 21, 21 for 15, 15 for 11
     // (21 -> 30, 15 -> 21). gamesToWin: 2 = best of 3, 1 = a single game.
     // Many clubs still play to 21; the BWF standard becomes 3 x 15 in 2027.
     defaultRules: {
@@ -158,7 +159,7 @@ export const SPORTS = {
       { key: 'maxRosterSize', label: 'Max roster size (teams only)' },
     ],
     summarizeRules: (r) =>
-      `${Number(r.gamesToWin) === 1 ? 'Single game' : 'Best of 3'} to ${r.pointsPerGame} (win by 2, cap ${Number(r.pointsPerGame) + 9}) · ${r.matchType === 'doubles' ? (r.entryType === 'players' ? 'fixed pairs' : 'doubles') : r.entryType === 'players' ? 'singles players' : 'singles'}${r.entryType === 'players' ? '' : ` · max ${r.maxRosterSize} roster`}`,
+      `${Number(r.gamesToWin) === 1 ? 'Single game' : 'Best of 3'} to ${r.pointsPerGame} (win by 2, cap ${badmintonGameCap(r.pointsPerGame)}) · ${r.matchType === 'doubles' ? (r.entryType === 'players' ? 'fixed pairs' : 'doubles') : r.entryType === 'players' ? 'singles players' : 'singles'}${r.entryType === 'players' ? '' : ` · max ${r.maxRosterSize} roster`}`,
     playerStats: [],
     hasPlayerStats: false,
     teamStats: [

@@ -56,6 +56,7 @@ function dropLive(matchId) {
  * position 2 becomes the new server (position 1), 3->2, ..., 1->6. This
  * is standard volleyball clockwise rotation. */
 function rotate(order) {
+  if (order.length === 0) return order // no lineup yet: nothing to rotate
   return [...order.slice(1), order[0]]
 }
 

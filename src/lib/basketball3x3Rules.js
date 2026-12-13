@@ -18,7 +18,7 @@ export function foulPenalty(teamFouls) {
 }
 
 export function formatClock(ms) {
-  const total = Math.max(0, Math.ceil(ms / 1000))
+  const total = Math.max(0, Math.ceil(Number(ms) / 1000) || 0)
   const m = Math.floor(total / 60)
   const s = total % 60
   return `${m}:${String(s).padStart(2, '0')}`

@@ -206,7 +206,9 @@ export default function MatchSimulate() {
 
   function resetQuarterClock() {
     setRunning(false)
-    setQuarterSeconds((tournament?.rules?.quarterMinutes ?? 10) * 60)
+    const minutes =
+      quarter <= 4 ? (tournament?.rules?.quarterMinutes ?? 10) : (tournament?.rules?.otMinutes ?? 5)
+    setQuarterSeconds(minutes * 60)
   }
 
   function buildSnapshot() {
