@@ -19,15 +19,19 @@ export function PlayerLeaderboards({ tournamentId, tournament, sportConfig }) {
   const minGames = tournament?.rules?.avgStatMinGames ?? 1
 
   useEffect(() => {
+    let cancelled = false
     setLoading(true)
     setError('')
+    setList([])
     getPlayerLeaderboard(stat, { sport: sportConfig.key, tournamentId, minGames, mode })
-      .then(setList)
+      .then((rows) => { if (!cancelled) setList(rows) })
       .catch((err) => {
+        if (cancelled) return
         console.error('Failed to load player leaderboard:', err)
         setError('Could not load this leaderboard. Check your connection and try refreshing.')
       })
-      .finally(() => setLoading(false))
+      .finally(() => { if (!cancelled) setLoading(false) })
+    return () => { cancelled = true }
   }, [stat, mode, tournamentId, minGames, sportConfig.key])
 
   const visible = expanded ? list : list.slice(0, 10)

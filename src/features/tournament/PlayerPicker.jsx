@@ -16,17 +16,19 @@ export default function PlayerPicker({ label, value, onChange, excludeIds = [] }
       setMatches([])
       return undefined
     }
+    let cancelled = false
     setSearching(true)
     const timeout = setTimeout(async () => {
       try {
-        setMatches(await searchPlayers(query))
+        const found = await searchPlayers(query)
+        if (!cancelled) setMatches(found)
       } catch {
-        setMatches([])
+        if (!cancelled) setMatches([])
       } finally {
-        setSearching(false)
+        if (!cancelled) setSearching(false)
       }
     }, 200)
-    return () => clearTimeout(timeout)
+    return () => { cancelled = true; clearTimeout(timeout) }
   }, [query])
 
   if (value) {

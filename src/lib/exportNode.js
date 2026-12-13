@@ -32,7 +32,7 @@ export function printNode(node, title) {
   const clone = node.cloneNode(true)
   clone.querySelectorAll('[data-no-capture]').forEach((el) => el.remove())
   w.document.open()
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${String(title).replace(/</g, '&lt;')}</title>${document.head.innerHTML}
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${String(title).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</title>${Array.from(document.head.querySelectorAll('link[rel="stylesheet"], style')).map((el) => el.outerHTML).join('')}
 <style>
   html, body { background: #fff !important; color: #000 !important; margin: 0; }
   body { padding: 24px; font-family: system-ui, "Segoe UI", Roboto, sans-serif; }

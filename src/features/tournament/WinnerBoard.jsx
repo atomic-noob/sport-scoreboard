@@ -260,8 +260,8 @@ export default function WinnerBoard({
             <p className="text-sm font-semibold text-ink">{mvp ? 'Change the MVP' : 'Who was the MVP?'}</p>
             <p className="text-xs text-ink-faint">{mvp ? 'Tap again to clear' : 'Optional'}</p>
           </div>
-          <Group title={nameA} players={playersA} />
-          <Group title={nameB} players={playersB} />
+          {Group({ title: nameA, players: playersA })}
+          {Group({ title: nameB, players: playersB })}
         </div>
         )}
 

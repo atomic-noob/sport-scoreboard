@@ -27,6 +27,7 @@ export default function TeamRoster() {
   const [pendingTransfer, setPendingTransfer] = useState(null) // { player, rosterEntryId, fromTeamName }
   const [error, setError] = useState('')
   const nameSync = useRef(null) // players mode: { name } = the entry's current name, kept equal to its players
+  const busyRef = useRef(false) // blocks double taps while a player is being added
 
   async function refreshRoster() {
     try {
@@ -71,20 +72,22 @@ export default function TeamRoster() {
       setMatches([])
       return
     }
+    let cancelled = false
     setSearching(true)
     const timeout = setTimeout(async () => {
       try {
         const results = await searchPlayers(query)
-        setMatches(results)
+        if (!cancelled) setMatches(results)
       } catch (err) {
+        if (cancelled) return
         console.error('Search failed:', err)
         setError('Player search failed. Check your connection.')
       } finally {
-        setSearching(false)
+        if (!cancelled) setSearching(false)
       }
     }, 200) // small debounce so we're not searching on every keystroke
 
-    return () => clearTimeout(timeout)
+    return () => { cancelled = true; clearTimeout(timeout) }
   }, [query, roster])
 
   const sport = tournament?.sport ?? sportParam
@@ -94,10 +97,11 @@ export default function TeamRoster() {
   const rosterIds = new Set(roster.map((p) => p.id))
 
   async function handleAddExisting(player) {
-    if (rosterFull) return
+    if (rosterFull || busyRef.current) return
     if (rosterIds.has(player.id)) return // already on this team, nothing to do
 
     setError('')
+    busyRef.current = true
     try {
       // Check if this player is already on a different team in this tournament
       const existing = await findPlayerTeamInTournament(player.id, tournamentId, teamId)
@@ -117,6 +121,8 @@ export default function TeamRoster() {
     } catch (err) {
       console.error('Failed to add player:', err)
       setError('Could not add this player. Check your connection and try again.')
+    } finally {
+      busyRef.current = false
     }
   }
 
@@ -145,8 +151,9 @@ export default function TeamRoster() {
   }
 
   async function handleCreateNew() {
-    if (rosterFull || !query.trim()) return
+    if (rosterFull || !query.trim() || busyRef.current) return
     setError('')
+    busyRef.current = true
     try {
       const player = await createPlayer({ name: query.trim() })
       await addPlayerToRoster(teamId, player.id, jerseyDraft || null)
@@ -156,10 +163,13 @@ export default function TeamRoster() {
     } catch (err) {
       console.error('Failed to create player:', err)
       setError('Could not create this player. Check your connection and try again.')
+    } finally {
+      busyRef.current = false
     }
   }
 
   async function handleRemove(rosterEntryId) {
+    if (!window.confirm('Remove this player from the roster?')) return
     setError('')
     try {
       await removeFromRoster(rosterEntryId)
