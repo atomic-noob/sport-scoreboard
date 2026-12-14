@@ -1,6 +1,6 @@
 ﻿import { useEffect, useState } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
-import { getTournament, updateTournament, isTournamentLocked } from '../../lib/adminData'
+import { getTournament, getTournamentPin, updateTournament, isTournamentLocked } from '../../lib/adminData'
 import { getSportConfig } from '../../lib/sportConfig'
 
 const LEVELS = ['Casual / Community', 'Barangay', 'Municipal / City', 'Provincial', 'Regional', 'National', 'International', 'Official / Organization']
@@ -37,13 +37,13 @@ export default function EditTournament() {
         setTournament(t)
         setName(t.name)
         setStartDate(t.startDate ?? '')
-        setPin(t.pin ?? '')
         setLevel(t.level ?? '')
         setOrganizerType(t.organizerType ?? '')
         // Merge over the sport's defaults so older tournaments missing a rule key still render
         setRules({ ...getSportConfig(t.sport ?? sportParam).defaultRules, ...t.rules })
         // No PIN set on the tournament yet -- nothing to gate, go straight in
-        if (!t.pin) setUnlocked(true)
+        if (!t.hasPin) setUnlocked(true)
+        else getTournamentPin(tournamentId).then((p) => setPin(p ?? '')).catch(() => {})
       })
       .catch((err) => {
         console.error('Failed to load tournament:', err)
@@ -57,7 +57,7 @@ export default function EditTournament() {
 
   function handlePinSubmit(e) {
     e.preventDefault()
-    if (pinInput === tournament.pin) {
+    if (pin && pinInput === pin) {
       setUnlocked(true)
       setPinError('')
     } else {

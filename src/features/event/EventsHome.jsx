@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, CalendarDays, Layers, Plus } from 'lucide-react'
-import { createEvent, getEvents, getTournaments } from '../../lib/adminData'
+import { createEvent, getMyEvents, getTournaments } from '../../lib/adminData'
 import { SPORT_LIST } from '../../lib/sportConfig'
 import SportIcon from '../../components/SportIcon'
 
@@ -20,7 +20,7 @@ export default function EventsHome() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    Promise.all([getEvents(), getTournaments().catch(() => [])])
+    Promise.all([getMyEvents(), getTournaments().catch(() => [])])
       .then(([evs, ts]) => { setEvents(evs); setTournaments(ts) })
       .catch((err) => {
         console.error('Failed to load events:', err)

@@ -22,7 +22,7 @@ function tournamentFromRow(row) {
     sport: row.sport,
     rules: row.rules,
     startDate: row.start_date,
-    pin: row.pin,
+    hasPin: row.has_pin ?? false, // the PIN itself is private; only its existence is public
     formatConfig: row.format_config,
     level: row.level,
     organizerType: row.organizer_type,
@@ -49,6 +49,30 @@ function generatePlayerCode() {
   return `SYL-${code}`
 }
 
+// ---------- Tournament PIN (private table, owner-only) ----------
+
+/** The organizer's PIN, or null. Only the tournament's owner can read it. */
+export async function getTournamentPin(tournamentId) {
+  const { data, error } = await supabase
+    .from('tournament_pins')
+    .select('pin')
+    .eq('tournament_id', tournamentId)
+    .maybeSingle()
+  if (error) throw error
+  return data?.pin ?? null
+}
+
+/** Sets, changes or (with an empty value) removes the PIN. */
+export async function setTournamentPin(tournamentId, pin) {
+  if (!pin) {
+    const { error } = await supabase.from('tournament_pins').delete().eq('tournament_id', tournamentId)
+    if (error) throw error
+    return
+  }
+  const { error } = await supabase.from('tournament_pins').upsert({ tournament_id: tournamentId, pin })
+  if (error) throw error
+}
+
 // ---------- Tournaments ----------
 
 export async function createTournament({ name, sport = 'basketball', rules, startDate = null, pin = null, level = null, organizerType = null, eventId = null }) {
@@ -59,7 +83,7 @@ export async function createTournament({ name, sport = 'basketball', rules, star
   const { data, error } = await supabase
     .from('tournaments')
     .insert({
-      name, sport, rules, start_date: startDate, pin, created_by: userId,
+      name, sport, rules, start_date: startDate, created_by: userId,
       level, organizer_type: organizerType,
       ...(eventId ? { event_id: eventId } : {}),
     })
@@ -67,7 +91,8 @@ export async function createTournament({ name, sport = 'basketball', rules, star
     .single()
 
   if (error) throw error
-  const tournament = tournamentFromRow(data)
+  if (pin) await setTournamentPin(data.id, pin)
+  const tournament = tournamentFromRow({ ...data, has_pin: Boolean(pin) })
   await db.tournaments.put(tournament)
 
   // Remember this as the default Organizer Type for next time.
@@ -135,9 +160,10 @@ export async function updateTournament(id, updates) {
   if (updates.name !== undefined) payload.name = updates.name
   if (updates.rules !== undefined) payload.rules = updates.rules
   if (updates.startDate !== undefined) payload.start_date = updates.startDate
-  if (updates.pin !== undefined) payload.pin = updates.pin
   if (updates.level !== undefined) payload.level = updates.level
   if (updates.organizerType !== undefined) payload.organizer_type = updates.organizerType
+
+  if (updates.pin !== undefined) await setTournamentPin(id, updates.pin)
 
   const { data, error } = await supabase
     .from('tournaments')
@@ -400,6 +426,20 @@ export async function createEvent({ name, description = null, startDate = null }
 
 export async function getEvents() {
   const { data, error } = await supabase.from('events').select('*').order('created_at', { ascending: false })
+  if (error) throw error
+  return data.map(eventFromRow)
+}
+
+/** Only the signed-in organizer's own events (the public list is getEvents). */
+export async function getMyEvents() {
+  const { data: userData } = await supabase.auth.getUser()
+  const userId = userData?.user?.id
+  if (!userId) return []
+  const { data, error } = await supabase
+    .from('events')
+    .select('*')
+    .eq('created_by', userId)
+    .order('created_at', { ascending: false })
   if (error) throw error
   return data.map(eventFromRow)
 }

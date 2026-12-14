@@ -121,7 +121,7 @@ export default function TournamentHome() {
                   {shortRules(sport, t.rules)}
                   {t.level && <> · {t.level}</>}
                   {t.startDate && <> · starts {t.startDate}</>}
-                  {t.pin && <span className="inline-flex items-center gap-1"> · <Lock className="w-3 h-3" /> PIN protected</span>}
+                  {t.hasPin && <span className="inline-flex items-center gap-1"> · <Lock className="w-3 h-3" /> PIN protected</span>}
                   {t.verificationStatus && t.verificationStatus !== 'unverified' && (
                     <span className="text-accent"> · {t.verificationStatus}</span>
                   )}
